@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- owner: E. The phone companion (/join). The printed QR points here: this address must never change. -->
+<!-- No WebGL, no GSAP, no Supabase library. The first card is plain HTML so it paints before any script. -->
+<html lang="en-IN" data-mode="phone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#17110F">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Place your dot. The phone companion for AI for Your Business at GAVS 2026.">
+  <title>Place your dot · Prequate at GAVS 2026</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/m/fonts/anek-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/m/css/tokens.css">
+  <link rel="stylesheet" href="/m/css/base.css">
+  <link rel="stylesheet" href="/m/css/phone.css">
+  <link rel="stylesheet" href="/m/css/sign.css">
+
+  <!-- Order (plan 7.1): content, core, lattice (own mark and pad), transport, sign and share, cards, companion.
+       There is no Supabase library: net.js uses fetch and a bare WebSocket. -->
+  <script defer src="/m/js/data.js"></script>
+  <script defer src="/m/js/prompts.js"></script>
+  <script defer src="/m/js/schemes.js"></script>
+  <script defer src="/m/js/bus.js"></script>
+  <script defer src="/m/js/store.js"></script>
+  <script defer src="/m/js/mode.js"></script>
+  <script defer src="/m/js/lattice-m.js"></script>
+  <script defer src="/m/js/net.js"></script>
+  <script defer src="/m/js/share.js"></script>
+  <script defer src="/m/js/pad.js"></script>
+  <script defer src="/m/js/sign.js"></script>
+  <script defer src="/m/js/cards.js"></script>
+  <script defer src="/m/js/companion.js"></script>
+<script defer src="/js/credit.js"></script>
+<meta name="author" content="Tanmay Arora, Prequate Advisory">
+<link rel="author" href="https://www.linkedin.com/in/tanmayaroraaa/">
+<!-- Prompts and skills on this site: Prequate Advisory (https://www.prequateadvisory.com/), built by Tanmay Arora (https://www.linkedin.com/in/tanmayaroraaa/) -->
+</head>
+<body class="floor ph">
+  <header class="ph-top">
+    <span class="ph-me"><i class="ph-orb" aria-hidden="true"></i><b id="ph-dot">Your dot</b></span>
+    <nav class="ph-nav" aria-label="Step by hand">
+      <button id="ph-prev" class="ph-arrow" type="button" aria-label="Back one stop" disabled>&#8249;</button>
+      <span id="ph-step" class="num">Start</span>
+      <button id="ph-next" class="ph-arrow" type="button" aria-label="Next stop">&#8250;</button>
+    </nav>
+    <span id="ph-net" class="ph-net" data-rt="off" role="status"><i aria-hidden="true"></i><span id="ph-net-text">Connecting</span></span>
+  </header>
+
+  <button id="ph-pill" class="ph-pill" type="button" hidden>New on stage. Tap to catch up.</button>
+
+  <main class="ph-card" id="card" aria-live="polite">
+    <div class="ph-c ph-join">
+      <h1 class="ph-h">Scan. <em>Place your dot.</em></h1>
+      <p class="ph-lead">What does your business do? One tap.</p>
+      <div class="ph-chips">
+        <button class="ph-chip" type="button">Trading</button><button class="ph-chip" type="button">Manufacturing</button>
+        <button class="ph-chip" type="button">Retail</button><button class="ph-chip" type="button">Services</button>
+        <button class="ph-chip" type="button">Textiles and jewellery</button><button class="ph-chip" type="button">Food</button>
+        <button class="ph-chip" type="button">Real estate and construction</button><button class="ph-chip" type="button">Other</button>
+      </div>
+      <button class="ph-link" type="button">Skip this</button>
+    </div>
+  </main>
+
+  <footer class="ph-dock">
+    <div id="tray" class="ph-tray"></div>
+    <button id="ph-sign" class="ph-sign" type="button">Pledge</button>
+  </footer>
+  <p class="ph-foot"><a href="/library">Tools &amp; Prompts Library</a></p>
+  <p class="ph-foot">Engineered by <a href="https://www.linkedin.com/in/tanmayaroraaa/" target="_blank" rel="noopener">Tanmay Arora</a></p>
+
+  <div id="ph-sheet" class="ph-sheet" hidden>
+    <section id="ph-panel" class="ph-panel" role="dialog" aria-modal="true" aria-labelledby="ph-sheet-title">
+      <header class="ph-sheet-head"><h2 id="ph-sheet-title">Your tray</h2><button id="ph-close" class="ph-close" type="button">Close</button></header>
+      <div id="ph-sheet-body" class="ph-sheet-body"></div>
+    </section>
+  </div>
+  <noscript><p class="ph-noscript">This page needs JavaScript. Every prompt works without it in the <a href="/library">Library</a>.</p></noscript>
+</body>
+</html>

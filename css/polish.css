@@ -1,0 +1,196 @@
+/* Polish: the last word on chrome, type and contrast. Light (Compass) is the default; dark is a quiet charcoal.
+   Loaded last. Owns: header lockup, menu, chapter bar, bottom bar, follow dot, type scale, contrast fixes. */
+:root{--barh:60px;--ot:#B04E00;--line-soft:#E2E2E2;--chrome:#FFFFFF;--chrome-fg:#161616;--chrome-fg2:#5A5A5A;--shadow:0 10px 30px rgba(0,0,0,.07)}
+html:not(.light){--canvas:#0E0E0E;--ot:#FF9633;--line-soft:#2A2A2A;--chrome:#1C1C1C;--chrome-fg:#F2F0EA;--chrome-fg2:#A6A6A6;--shadow:0 10px 30px rgba(0,0,0,.4)}
+html:not(.light),html:not(.light) body{background:var(--canvas)}
+
+/* 1. no "dark AI" look: no aurora glows, no grain, no giant outlined AI letters, no mono step labels */
+.t-dark::before,html.light .t-dark:not(.fin)::before{content:none!important}
+body::after{content:none!important}
+.warm .ghost,.meta{display:none!important}
+.t-dark:not(.fin){--bg:#1A1A1A;--fg:#F2F0EA;--fg2:#C4C4C4;--fg3:#9A9A9A}
+html:not(.light) .sc{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+
+/* 2. type: Product Sans 400/500/700, one serif accent word, readable measure */
+body{font-family:var(--sans);font-weight:400;text-rendering:optimizeLegibility}
+.disp{font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2.disp{font-size:clamp(30px,min(4.6vw,7.4vh),76px)}
+.disp em{font-weight:700;letter-spacing:-.005em;padding-right:.04em}
+.lede{font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:44ch;text-wrap:pretty}
+.kick{font-size:clamp(13px,1vw,15px);font-weight:500;letter-spacing:.01em}
+.count{font-size:13px}
+p,li{text-wrap:pretty}
+.chap button,.tx,.chipb,.pbtn,.cta,.ts{font-family:var(--sans)}
+
+/* 3. header: the Prequate lockup on the canvas, white pill buttons */
+.bar{height:var(--barh);gap:14px;padding:0 clamp(14px,3vw,40px);background:color-mix(in srgb,var(--canvas) 86%,transparent);color:var(--chrome-fg);border:0;box-shadow:none}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--chrome-fg);flex:none;min-height:44px}
+.brand .brand-mark{display:block;width:22px;height:22px}
+.brand-word{font-weight:700;font-size:15px;letter-spacing:.18em;line-height:1;color:var(--chrome-fg)}
+.brand-by{font-size:14px;color:var(--chrome-fg2);padding-left:10px;margin-left:1px;box-shadow:inset 1px 0 0 var(--line-soft);line-height:18px}
+.bar .clock{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--chrome);box-shadow:inset 0 0 0 1px var(--line-soft);font-family:var(--sans)}
+.bar .clock b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ot)!important}
+.bar .clock span{font-size:13px;letter-spacing:0;color:var(--chrome-fg2)!important}
+body:not(.is-host) #cseg{display:none}
+@media (max-width:1100px){.brand-by{display:none}}
+.bar .room,.bar .room b,.bar .room span{color:var(--chrome-fg2)!important;font-size:13px}
+.bar .room b{color:var(--chrome-fg)!important;font-weight:500}
+.bar .chipb{height:44px;min-width:44px;padding:0 16px;border:0;border-radius:999px;background:var(--chrome);color:var(--chrome-fg);box-shadow:inset 0 0 0 1px var(--line-soft);font-size:14px;font-weight:500;justify-content:center;text-decoration:none}
+.bar .chipb:hover{background:color-mix(in srgb,var(--chrome) 92%,#888)}
+.bar .chipb svg{color:currentColor}
+.bar #sndb,.bar #themeb,.bar .menub{width:44px;padding:0}
+.bar .chipb.gifts{background:var(--chrome-fg);color:var(--chrome);box-shadow:none}
+.bar .chipb.gifts b{color:var(--o)!important;font-weight:700}
+html.light .bar .chipb.gifts b{color:#FF9633!important}
+.barm{display:contents}
+.menub{display:none!important}
+.prog{bottom:0;height:2px;background:transparent}
+#progi{background:var(--o);border-radius:0 2px 2px 0}
+
+/* 4. chapter bar: one quiet pill row under the header */
+.chap{top:calc(var(--barh) + 4px);background:var(--chrome);border:0;box-shadow:var(--shadow),inset 0 0 0 1px var(--line-soft);padding:4px}
+.chap button{height:36px;color:var(--chrome-fg2);font-size:14px;font-weight:500}
+.chap button b{font-family:var(--sans);font-weight:500;background:color-mix(in srgb,var(--chrome-fg) 7%,transparent);color:var(--chrome-fg2)}
+.chap button:hover{background:color-mix(in srgb,var(--chrome-fg) 5%,transparent);color:var(--chrome-fg)}
+.chap button.past b{background:rgba(249,105,0,.16);color:var(--ot)}
+.chap button.on{background:var(--chrome-fg);color:var(--chrome)}
+.chap button.on b{background:var(--o);color:#161616}
+
+/* 5. bottom bar: white in light, charcoal in dark; the follow dot sits up top, clear of content */
+.turn{background:color-mix(in srgb,var(--chrome) 94%,transparent);border:0;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.12),inset 0 0 0 1px var(--line-soft)}
+.turn .tb{border-radius:999px;background:color-mix(in srgb,var(--chrome-fg) 7%,transparent);color:var(--chrome-fg);width:44px;height:44px}
+.turn .tb:hover{background:color-mix(in srgb,var(--chrome-fg) 12%,transparent)}
+.turn .tn{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0;color:var(--ot)}
+.turn .tx{color:var(--chrome-fg);font-weight:500;font-size:15px}
+.turn .ts.done{background:rgba(46,160,90,.14);color:#1F7A44}
+html:not(.light) .turn .ts.done{color:#8BE3A8}
+.follow{top:calc(var(--barh) + 8px)!important;bottom:auto!important;right:clamp(14px,3vw,40px)!important;left:auto!important}
+.follow button{height:40px;padding:0 14px;background:var(--chrome);color:var(--chrome-fg);border:0;box-shadow:var(--shadow),inset 0 0 0 1px var(--line-soft);font-weight:500;font-size:13px}
+.follow button[aria-pressed=false] i{box-shadow:inset 0 0 0 1.5px var(--chrome-fg2)}
+@media (max-width:1679px){#followb span{display:none}#followb{width:44px;height:44px;padding:0!important;justify-content:center}}
+
+/* 6. section rhythm: content always starts below header + chapter bar and ends above the bottom bar */
+.sc{padding-top:132px;padding-bottom:112px}
+.sc.fin{padding:0}
+
+/* 7. contrast: orange text darkens to pass AA on white; it brightens on charcoal */
+.t-paper,html.light .t-dark:not(.fin),.t-dark .rcpt,.skc{--ot:#B04E00}
+html:not(.light) .t-dark:not(.fin){--ot:#FF9633}
+.t-paper .kick,html.light .t-dark:not(.fin) .kick,.skn,.lquiz .qq span,.tabs button[aria-selected="true"],.tabs button span,.csum .ln{color:var(--ot)}
+.skn{color:#B04E00}
+.lno b,.t-paper .but,html.light .lamb .but{color:var(--o3)}
+.school .skc .pbtn.main{color:#161616}
+.pbtn.wa{background:#1A7A43}
+.top5 .wait{color:#6B6B6B}
+.pgfn{color:#B04E00;background:rgba(249,105,0,.14)}
+html:not(.light) .t-dark .pgfn{color:#FF9633}
+.fbdone .fbsig,.fbsig{color:var(--o3)}
+.stamp,.stamp small{color:#B8401F}
+html.light .t-dark:not(.fin) .pbtn:not(.main):not(.wa){background:var(--tile);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+html.light .t-dark:not(.fin) .cta.ghostb{color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line2)}
+/* the cover ticker follows the card colours in both themes */
+.cover .ticker{border-color:var(--line)}
+.cover .tl{color:var(--fg2)}
+.cover .tt span{color:var(--fg2);border-right-color:var(--line)}
+.cover .tt span b{color:var(--fg)}
+.cover .tt span i{color:var(--fg3)}
+/* the room's verdicts: Compass tiles in light mode, not black slabs */
+html.light .vc{background:#F4F4F4;color:#161616;box-shadow:inset 0 0 0 1px #E2E2E2}
+html.light .vc::before{background:radial-gradient(circle,rgba(249,105,0,.14),transparent 64%)}
+html.light .vh span,html.light .vlab{color:#5A5A5A}
+html.light .vh strong,html.light .vtop{color:#161616}
+html.light .vc .vq{color:#4A4A4A}
+html.light .vc:not(.has) .vtop{color:#6B6B6B}
+html.light .vw{border-top-color:#D2D2D2}
+html.light .vbar{background:rgba(0,0,0,.06)}
+html.light .vpc{color:var(--o3)}
+/* dark mode: a quieter photo glow on the function screens */
+html:not(.light) .fn .rbg .ph{opacity:.4}
+/* function screens: no dark photo slab in light mode */
+html.light .fn .rbg .shade{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 55%,rgba(255,255,255,.78) 100%)}
+html.light .fn .rbg .ph{opacity:.35}
+html.light .fn .rbg .bignum{color:rgba(22,22,22,.05);-webkit-text-stroke:0}
+
+/* 8. phones: wordmark + Toolkit + one menu; fewer words */
+@media (max-width:760px){
+  :root{--barh:56px}
+  .bar{padding:0 10px 0 14px;gap:8px}
+  .brand-by,.bar .clock,.bar .room{display:none!important}
+  .brand-word{font-size:14px;letter-spacing:.16em}
+  .bar .chipb{height:44px}
+  .bar .chipb.gifts span{display:inline!important;font-size:13.5px;white-space:nowrap}
+  .menub{display:inline-flex!important}
+  .barm{display:none;position:absolute;top:calc(100% + 2px);right:10px;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:24px;background:var(--chrome);box-shadow:0 18px 50px rgba(0,0,0,.16),inset 0 0 0 1px var(--line-soft);min-width:180px}
+  .bar.menu-open .barm{display:flex;animation:pqMenu .22s var(--ease)}
+  .barm .chipb{width:100%!important;height:44px!important;justify-content:flex-start!important;padding:0 14px!important;box-shadow:none!important;background:color-mix(in srgb,var(--chrome-fg) 5%,transparent)!important}
+  .barm .chipb span{display:inline!important}
+  .barm #qrb{display:flex!important}
+  .barm #qrb::after{content:"Join QR"}.barm #qrb span{display:none!important}
+  .barm #themeb::after{content:"Light / dark";margin-left:10px}
+  .barm #sndb::after{content:"Sound";margin-left:10px}
+  .chap{top:calc(var(--barh) + 2px);left:8px;right:8px;transform:none;border-radius:999px}
+  body:has(#follow:not([hidden])) .chap{right:58px}
+  .chap button{flex:none}
+  .chap button.on span{max-width:none!important}
+  .follow{top:calc(var(--barh) + 2px)!important;right:8px!important}
+  #followb{width:44px;height:44px}
+  .sc{padding-top:118px;padding-bottom:100px}
+  .turn{border-radius:999px;padding:6px}
+  .turn .tx{font-size:14px}
+  /* fewer words on small screens */
+  .cover .when,.cover .rcpt.join,.cover .ticker,.rfoot,.src,.count:empty{display:none!important}
+  .lede{font-size:16px}
+}
+@keyframes pqMenu{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bar.menu-open .barm{animation:none}}
+
+/* 9. the plan meter rides in the bottom bar's top line ("Plan 45%"), never over content; theme tokens in both modes */
+.turn .tnr{display:flex;align-items:center;gap:10px;min-width:0}
+.turn .tnr .tn{flex:0 1 auto;min-width:0}
+.turn .bp-meter{position:relative;left:auto;bottom:auto;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:0;height:18px;padding:0 8px 0 2px;margin-left:auto;border-radius:999px;background:color-mix(in srgb,var(--chrome-fg) 6%,transparent);color:var(--chrome-fg2);box-shadow:none;font:500 12px/1 var(--sans);animation:none}
+.turn .bp-meter::after{content:"";position:absolute;inset:-13px -6px}
+.turn .bp-meter i{width:14px;height:14px;background:conic-gradient(var(--o) calc(var(--p,0) * 1%),color-mix(in srgb,var(--chrome-fg) 16%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 3.5px,#000 4.5px);mask:radial-gradient(circle,transparent 3.5px,#000 4.5px)}
+.turn .bp-meter span{display:inline}
+.turn .bp-meter b{color:var(--ot)}
+.turn .bp-meter[hidden]{display:none}
+
+/* 10. room-of-one copy: no empty grey lines; tall sections end clear of the dock */
+.count:empty{display:none}
+.calc[hidden],#calc[hidden]{display:none!important}
+@media (min-width:761px){.sc:not(.fin){padding-bottom:132px}}
+
+/* 11. chapter chips: 44px hit area without a taller strip; the last chip clears the follow dot */
+.chap button{position:relative}
+.chap button::after{content:"";position:absolute;inset:-4px 0}
+@media (max-width:760px){.chap{scroll-padding-inline:12px}.chap::after{content:"";flex:none;width:8px}}
+
+/* 12. short phones: the chapter strip tucks away on scroll-down; one-line hints */
+@media (max-height:700px) and (max-width:760px){
+  .chap{transition:transform .28s var(--ease),opacity .2s}
+  body.chap-hide .chap{transform:translateY(-140%);opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.chap{transition:opacity .2s}body.chap-hide .chap{transform:none}}
+/* toasts drop from the top, under the header, so they never sit on the chip or the answer chips */
+.toast{top:calc(var(--barh) + 58px);bottom:auto;border-radius:999px;background:var(--chrome);color:var(--chrome-fg);box-shadow:0 14px 40px rgba(0,0,0,.14),inset 0 0 0 1px var(--line-soft)}
+/* phones: the chip comes straight after the CTA (before the live strip), so it is on the first screen */
+@media (max-width:760px){
+  .cover .ctext{display:flex;flex-direction:column}
+  .cover .ctext>.chipw{order:1}
+  .cover .ctext>.sl-live{order:2}
+  .cover .chipw{width:min(62vw,250px);margin-top:16px}
+}
+@media (max-height:700px) and (max-width:760px){
+  .cover .lede{display:none}
+  .cover .chipw{width:min(48vw,172px);margin-top:12px;gap:4px}
+  .cover .chipl,.cover .chipc{display:none}
+}
+/* pledge: one legible count (the header), none under the chip */
+.fbstat{color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line)}
+html.light .fbstat b{color:#161616}
+.fbstat b{color:var(--fg)}
+.pgchip .chipc{display:none}
+@media (max-width:760px){
+  .turn .tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}
+@media (max-height:700px) and (max-width:760px){.turn .tx{-webkit-line-clamp:1;display:-webkit-box;white-space:normal}body.chap-hide .follow{opacity:0;pointer-events:none}}
+.follow{transition:opacity .2s}

@@ -1,0 +1,79 @@
+/* "What works in the field" (js/fieldnotes.js). Colours come from the section theme (--fg --fg2 --fg3 --tile --line),
+   so light (html.light) and dark both work. Phones: a swipe rail with scroll-snap. Desktop: a 4 x 2 grid. */
+.fnotes{--fpx:var(--px,24px);--fe:cubic-bezier(.2,0,0,1);--fln:var(--line,rgba(255,255,255,.12));--fln2:var(--line2,rgba(255,255,255,.24))}
+.fnotes .disp{font-size:clamp(40px,min(5.6vw,9vh),92px);margin:0}
+.fno-head{max-width:900px}
+.fno-lede{margin:14px 0 0;font-size:clamp(16.5px,1.3vw,20px);line-height:1.45;color:var(--fg2);max-width:52ch}
+
+.fno-rail{margin-top:clamp(26px,4vh,44px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start;outline:none;perspective:900px}
+.fno-card{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px 20px 16px;border-radius:24px;background:var(--tile);
+  box-shadow:inset 0 0 0 1px var(--fln);color:var(--fg2);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transform-style:preserve-3d;
+  transition:transform .45s var(--fe),box-shadow .3s var(--fe),background-color .3s var(--fe)}
+.fno-card.is-press{transition:transform .12s var(--fe);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0)) scale(.985)}
+.fno-card.is-tried{box-shadow:inset 0 0 0 1.5px var(--o)}
+.fno-card.is-pop{animation:fno-pop .5s var(--fe)}
+@keyframes fno-pop{40%{transform:scale(1.025)}100%{transform:none}}
+
+.fno-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fno-n{font-size:13px;font-weight:500;color:var(--fg3);font-variant-numeric:tabular-nums}
+.fno-chip{font-size:12.5px;font-weight:500;line-height:1;padding:7px 10px;border-radius:999px;color:var(--em,#D35F00);background:rgba(249,105,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.fno-out{margin:6px 0 0;font-size:clamp(21px,1.6vw,25px);line-height:1.15;font-weight:500;letter-spacing:-.02em;color:var(--fg)}
+/* min heights keep closed cards level, so opening one card's steps grows only that card */
+.fno-out{min-height:calc(2 * 1.15em)}
+.fno-move{margin:0;font-size:15px;line-height:1.45;color:var(--fg2);min-height:calc(4 * 1.45em)}
+
+.fno-act{margin-top:6px}
+.fno-try{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 16px 6px 6px;border:0;border-radius:14px;cursor:pointer;
+  font:500 15px/1.2 var(--sans);text-decoration:none;text-align:left;color:var(--bg);background:var(--fg);transition:background-color .2s var(--fe),transform .15s var(--fe)}
+.fno-try:hover{background:var(--o3);color:#fff}
+.fno-try:active{transform:scale(.98)}
+.fno-try:focus-visible,.fno-src a:focus-visible,.fno-sl:focus-visible,.fno-ok:focus-visible,.fno-rail:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+.fno-ti{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--o);color:#fff}
+.fno-ti svg,.fno-ok svg,.fno-sl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fno-ti svg{grid-area:1/1;transition:opacity .25s var(--fe),transform .35s var(--fe)}
+.fno-ti svg:last-child{opacity:0;transform:scale(.6)}
+.is-tried .fno-ti svg:first-child{opacity:0;transform:scale(.6)}
+.is-tried .fno-ti svg:last-child{opacity:1;transform:none}
+.fno-ck{stroke-dasharray:22;stroke-dashoffset:22}
+.is-tried .fno-ti .fno-ck,.is-tried .fno-ok .fno-ck{stroke-dashoffset:0;transition:stroke-dashoffset .45s .1s var(--fe)}
+.fno-how .fno-ti svg:first-child{transition:transform .3s var(--fe),opacity .25s var(--fe)}
+.is-open:not(.is-tried) .fno-how .fno-ti svg:first-child{transform:rotate(45deg)}
+
+.fno-steps{margin:12px 0 0;padding:0 0 0 20px;font-size:14px;line-height:1.45;color:var(--fg2);display:grid;gap:8px}
+.fno-steps[hidden]{display:none}
+.fno-steps:not([hidden]){animation:fno-in .35s var(--fe)}
+@keyframes fno-in{from{opacity:0;transform:translateY(-6px)}}
+.fno-steps li::marker{color:var(--o3);font-weight:600}
+.fno-sl{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--em,#D35F00);text-decoration:underline;text-underline-offset:3px}
+.fno-done{list-style:none;margin-left:-20px}
+.fno-ok{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:12px;cursor:pointer;font:500 14px/1 var(--sans);
+  color:var(--fg);background:transparent;box-shadow:inset 0 0 0 1.5px var(--fln2)}
+.is-tried .fno-ok{color:var(--o3);box-shadow:inset 0 0 0 1.5px var(--o)}
+
+.fno-src{margin:0;font-size:12.5px;line-height:1.3;color:var(--fg3);overflow-wrap:anywhere}
+.fno-src a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:44px}
+.fno-src a:hover{color:var(--fg)}
+
+.fno-foot{margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px}
+.fno-tally{margin:0;font-size:15px;font-weight:500;color:var(--fg)}
+.fno-note{margin:0;font-size:12.5px;line-height:1.45;color:var(--fg3);max-width:60ch}
+
+@media (min-width:1181px){.fno-out{min-height:calc(3 * 1.15em)}}
+@media (max-width:1180px){.fno-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .fno-rail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;
+    margin:24px calc(-1 * var(--fpx)) 0;padding:6px var(--fpx) 10px;scroll-padding-inline:var(--fpx)}
+  .fno-rail::-webkit-scrollbar{display:none}
+  .fno-card{flex:0 0 min(84%,340px);scroll-snap-align:start;scroll-snap-stop:always}
+  .fno-out{font-size:22px}
+}
+@media (max-width:640px){.fnotes{--fpx:16px}}
+@media (prefers-reduced-motion:reduce){
+  .fno-card,.fno-card.is-press{transform:none;transition:box-shadow .3s,background-color .3s}
+  .fno-card.is-pop{animation:none}
+  .fno-ti svg,.is-tried .fno-ti .fno-ck,.is-tried .fno-ok .fno-ck{transition:opacity .3s;transform:none}
+  .fno-ck{stroke-dashoffset:0}
+  .fno-ti svg:last-child{transform:none}
+  .fno-steps:not([hidden]){animation:fno-fade .3s}
+  @keyframes fno-fade{from{opacity:0}}
+}

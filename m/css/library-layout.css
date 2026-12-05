@@ -1,0 +1,120 @@
+/* Library layout pass (loaded last, so it wins over library.css and protocols.css).
+   One spacing scale from tokens.css: 4 8 12 16 24 32 48 72, plus --lb-gap between sections (64 to 96).
+   The hero fits the first screen at every size: type scales on width AND height (vw and svh). */
+
+.lb-body {
+  --lb-gap: clamp(64px, 7vw, 96px);
+  --lb-grid-gap: clamp(12px, 1.4vw, 16px);
+}
+
+/* ---------- top bar: same edges as the content ---------- */
+.lb-bar { padding-top: calc(var(--s3) + var(--safe-t)); padding-bottom: var(--s3); }
+
+/* ---------- headings: comfortable leading, tracking that never makes letters touch ---------- */
+.lb-hero h1, .lb-h2 { letter-spacing: -.03em; }
+.lb-h2 { line-height: 1.08; }
+.lb-body em { letter-spacing: 0; }
+.lb-sec-head { gap: var(--s3); margin-bottom: var(--s6); }
+.lb-sec-head .lb-h2 + .lb-sec-sub { margin-top: var(--s1); }
+.lb-sec-sub { line-height: 1.5; }
+
+/* ---------- hero: fits 100svh ---------- */
+.lb-hero { padding: clamp(var(--s3), 3svh, 56px) 0 clamp(var(--s4), 3svh, var(--s6)); }
+.lb-hero h1 {
+  max-width: 20ch; line-height: 1.04;
+  font-size: clamp(1.75rem, min(6vw, 7.4svh), 5rem);
+}
+.lb-hero .lb-sec-sub {
+  margin: clamp(var(--s3), 2svh, var(--s5)) 0 0; max-width: 52ch;
+  font-size: clamp(1rem, min(1.5vw, 2.4svh), 1.3125rem); line-height: 1.45;
+}
+.lb-outs { margin-top: clamp(var(--s4), 2.6svh, var(--s6)); gap: var(--lb-grid-gap); }
+.lb-outs li { padding: clamp(var(--s3), 1.8svh, var(--s5)) var(--s5); border-radius: var(--s5); }
+.lb-outs b { font-size: clamp(1.75rem, min(4.4vw, 6.4svh), 3.75rem); }
+.lb-outs span { font-size: clamp(.9375rem, 1.1vw, 1rem); line-height: 1.35; }
+.lb-outs a { min-height: 24px; }
+/* phone: one compact row per number, figure in a fixed column so the captions line up */
+@media (max-width: 759px) {
+  .lb-outs { gap: var(--s2); }
+  .lb-outs li { grid-template-columns: 5.25rem 1fr; gap: 0 var(--s3); padding: 10px var(--s4); align-items: center; border-radius: 20px; }
+  .lb-outs b { font-size: 1.75rem; }
+  .lb-outs a { min-height: 22px; }
+}
+.lb-monday { margin: var(--s4) 0 0; padding: var(--s3) var(--s5); font-size: clamp(.9375rem, 1.2vw, 1.0625rem); line-height: 1.45; }
+.lb-hero-acts { margin: var(--s4) 0 0; gap: var(--s3); }
+.lb-hero-acts .sg-btn { min-height: 48px; padding: 0 var(--s5); }
+@media (max-width: 420px) {
+  .lb-hero-acts { gap: var(--s2); }
+  .lb-hero-acts .sg-btn { flex: 1 1 auto; padding: 0 var(--s3); font-size: .9375rem; }
+}
+/* wide: the Monday line and the two buttons share one row under the numbers */
+@media (min-width: 900px) {
+  .lb-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s6); align-items: center; }
+  .lb-hero > h1, .lb-hero > .lb-sec-sub, .lb-hero > .lb-outs { grid-column: 1 / -1; }
+  .lb-hero-acts { margin-top: var(--s4); justify-content: flex-end; flex-wrap: nowrap; }
+  .lb-monday { justify-self: start; }
+}
+
+/* ---------- sections: one rhythm ---------- */
+.lb-sec { padding-top: var(--lb-gap); scroll-margin-top: var(--s4); }
+.lb-you { padding-top: var(--lb-gap); }
+.lb-in-head { padding: 0 0 var(--s5); gap: var(--s3); }
+.lb-mine .lb-h3, .lb-h3 { margin: var(--s7) 0 var(--s4); line-height: 1.2; }
+.lb-mine .lb-h3 { margin-bottom: var(--s2); }
+
+/* Bharat is early */
+.bf-facts { gap: var(--lb-grid-gap); }
+.bf-facts li { padding: var(--s5); gap: var(--s2); }
+.bf-gap { margin-top: var(--lb-grid-gap); gap: var(--s4); }
+.bf-end { margin-top: var(--s7); line-height: 1.15; letter-spacing: -.025em; }
+
+/* ---------- Protocols: equal gutters; buttons line up across a row ---------- */
+.pp-filter { gap: var(--s2); margin: 0 0 var(--s5); }
+.pp-grid { gap: var(--lb-grid-gap); }
+.pp-card { display: flex; flex-direction: column; gap: var(--s3); padding: clamp(var(--s5), 2.4vw, var(--s6)); }
+.pp-card > .pp-demo { flex: 1 0 auto; }                  /* the demo takes the slack, so Run sits level with its neighbour */
+.pp-grid:has(.pp-how[open]) { align-items: start; }   /* an open card does not stretch its neighbour */
+.pp-out { line-height: 1.12; letter-spacing: -.025em; }
+.pp-when { margin: 0; line-height: 1.45; }
+.pp-src { margin: 0; }
+
+/* Plug these in */
+.pl-list { gap: var(--lb-grid-gap); }
+.pl-list li { padding: var(--s5); gap: var(--s2); }
+.pl-note { margin: var(--s4) 0 0; }
+
+/* ---------- prompt cards: equal heights per row, actions on one baseline ---------- */
+.lb-find { gap: var(--s3); margin-bottom: var(--s3); }
+.lb-count { margin: 0 0 var(--s3); }
+.lb-grid { gap: var(--lb-grid-gap); align-items: stretch; }
+.lb-grid:has(details[open]) { align-items: start; }   /* an open prompt does not stretch its neighbours */
+
+/* skills, templates, routes */
+.lb-skill-list, .lb-tpls { padding: var(--s1) var(--s5); }
+.lb-proposed { gap: var(--lb-grid-gap); }
+.lb-routes { gap: var(--lb-grid-gap); }
+.lb-guide { margin-top: var(--s5); }
+/* phone: the download button goes under the name, so file names are not broken mid-word */
+@media (max-width: 520px) {
+  .lb-tpls li { grid-template-columns: 1fr; }
+  .lb-tpls li > .lb-get { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--s2); }
+  .lb-tpl-name { word-break: normal; overflow-wrap: anywhere; }
+}
+
+/* ---------- footer: rule and text share the content edge ---------- */
+.lb-main { padding-bottom: var(--lb-gap); }
+.lb-foot {
+  width: calc(min(var(--lb-max), 100%) - 2 * var(--pad)); padding: var(--s7) 0 calc(var(--s7) + var(--safe-b));
+  gap: var(--s3); line-height: 1.5;
+}
+
+/* small phones: the bar stays one line and the hero still fits a 740 px screen */
+.lb-nav a { white-space: nowrap; }
+.lb-hero .lb-sec-sub, .lb-monday { text-wrap: pretty; }
+@media (max-width: 420px) {
+  .lb-nav a { padding: 0 var(--s2); }
+  .lb-nav .lb-nav-you { padding: 0 var(--s3); }
+  .lb-hero { padding-bottom: var(--s4); }
+  .lb-hero .lb-sec-sub { font-size: .9375rem; }
+  .lb-outs li { grid-template-columns: 4.75rem 1fr; }
+}

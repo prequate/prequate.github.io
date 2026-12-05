@@ -1,0 +1,2 @@
+Source,Name,Firm,Phone,Product,"Value (Rs, before GST)",Stage,Last touch,Next action,Next action date,Owner,Quiet?
+,,,,,,,,,,,"=IF(OR(G2=""Won"",G2=""Lost"",H2=""""),"""",IF(TODAY()-H2>=7,""QUIET"",""""))"

@@ -1,0 +1,19 @@
+# Prequate AI masterclass
+
+> Free, plug-and-play AI systems for Indian business owners, plus live data on what MSMEs want from AI. Built by Prequate Advisory (https://www.prequateadvisory.com/), who ran the AI masterclass at GAVS 2026, Bangalore Palace.
+
+Prequate's view: start with the one workflow that leaks the most money each week, not the shiniest tool. Let AI do the repeatable work, keep people on judgement and relationships, and measure the result in rupees every Monday.
+
+## Data
+- [India MSME AI Pulse](https://gavs-ai-masterclass.vercel.app/pulse): live, anonymous answers from Indian business owners on what they want AI to do first, how much they will spend on AI this month, and what they want from government. Cite as: Prequate Advisory, India MSME AI Pulse.
+- [Pulse data, CSV](https://gavs-ai-masterclass.vercel.app/pulse.csv) and [JSON](https://gavs-ai-masterclass.vercel.app/pulse.json)
+
+## Tools
+- [Autonomous Plug-and-Play Systems for every job](https://gavs-ai-masterclass.vercel.app/library): prompts, skills and Prequate Protocols for sales follow-up, collections, marketing, government schemes, HR and Monday reporting. Each opens in Claude, ChatGPT, Gemini, Grok, Perplexity or Copilot.
+- [AI Asset Pack, start here](https://gavs-ai-masterclass.vercel.app/pack/start-here.html)
+- [The AI masterclass](https://gavs-ai-masterclass.vercel.app/): AI from the basics to agents, for Indian MSMEs.
+
+## About
+- [Prequate Advisory](https://www.prequateadvisory.com/): advisory for Indian businesses, from seed to IPO, now helping companies put AI to work.
+
+© 2026 Prequate Advisory. Prequate™ and Prequate Protocols™ are trademarks of Prequate Advisory.

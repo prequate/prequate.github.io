@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prequate · Masterclass admin</title>
+<link rel="icon" href="/img/pq-dot.svg">
+<link rel="stylesheet" href="/css/live.css?v=e6ba5078">
+<link rel="stylesheet" href="/css/brand.css?v=d92d3a92">
+<link rel="stylesheet" href="/css/ux.css?v=e04f4867">
+<link rel="stylesheet" href="/css/polish.css?v=b0a64520">
+<link rel="stylesheet" href="/css/layout.css?v=c52e9c66">
+<link rel="stylesheet" href="/css/admin.css?v=2d57a1bc">
+<script src="/js/theme.js?v=79629745"></script>
+<script defer src="/js/wordmark.js?v=9749c458"></script>
+</head>
+<body class="ad">
+<header class="bar">
+  <a class="brand" href="/" aria-label="Prequate AI masterclass, back to the start"><span class="brand-orb" aria-hidden="true"></span><span class="brand-word">PREQUATE AI</span><span class="brand-by">MASTERCLASS</span></a>
+  <div class="bar-r">
+    <span class="ad-live" id="live" role="status">Offline</span>
+    <button class="chipb themeb" id="themeb" type="button" aria-label="Switch to dark mode"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><g class="tsun"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></g><path class="tmoon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+    <button type="button" class="chipb" id="out" hidden>Lock</button>
+  </div>
+</header>
+
+<main id="gate" class="ad-gate">
+  <p class="kick"><i></i>GAVS 2026 · Host only</p>
+  <h1 class="disp">Host <em>controls</em></h1>
+  <p>Enter the host key. It stays in this tab only and is never saved on the site.</p>
+  <form id="gf"><input id="gk" type="password" autocomplete="current-password" placeholder="Host key" aria-label="Host key" required><button>Open</button></form>
+  <p class="ad-err" id="gerr" role="alert"></p>
+</main>
+
+<main id="app" class="ad-app" hidden>
+  <section class="ad-card ad-stats">
+    <div><small>On their phones now</small><b id="s-people">–</b></div>
+    <div><small>Pledged</small><b id="s-pledged">–</b></div>
+    <div><small>Room is on</small><b id="s-section">–</b></div>
+    <div><small>Clock</small><b id="s-clock">Not started</b></div>
+  </section>
+
+  <section class="ad-card">
+    <div class="ad-h"><h2>Room control</h2><div class="ad-acts"><button type="button" id="start">Start the 90-minute clock</button><a id="present" target="_blank" rel="noopener">Open presenter view</a></div></div>
+    <p class="ad-hint">Tap a screen to move every phone there.</p>
+    <div class="ad-secs" id="secs"></div>
+  </section>
+
+  <section class="ad-card">
+    <div class="ad-h"><h2>Leads</h2><div class="ad-acts"><input id="lq" type="search" placeholder="Search name, business, email" aria-label="Search leads"><button type="button" id="csv" disabled>Download CSV</button></div></div>
+    <div id="leads"></div>
+  </section>
+
+  <div class="ad-two">
+    <section class="ad-card"><div class="ad-h"><h2>Results</h2></div><div id="polls"></div></section>
+    <section class="ad-card"><div class="ad-h"><h2>Policy data</h2><div class="ad-acts"><a href="/pulse" target="_blank" rel="noopener">Open the India MSME AI Pulse</a><a href="/pulse.csv" download>Download the totals (CSV)</a></div></div>
+      <p class="ad-hint">What every visitor told us (what AI should do first, money they'd put in this month, sector, team size, where they are with AI, what they want from government), added up and anonymous. The Pulse page is public and refreshes every 5 minutes; print it to PDF for a ministry briefing. A question appears once 10 people have answered it.</p></section>
+    <section class="ad-card"><div class="ad-h"><h2>Questions</h2><button type="button" class="ad-danger" data-reset="ask">Clear all</button></div><ol class="ad-qs" id="qs"></ol></section>
+  </div>
+
+  <section class="ad-card">
+    <div class="ad-h"><h2>Pledge wall</h2><span class="ad-hint">Hide removes a name from the big screen. The lead stays.</span></div>
+    <div class="ad-wall" id="wall"></div>
+  </section>
+
+  <section class="ad-card">
+    <div class="ad-h"><h2>Reset</h2></div>
+    <p class="ad-hint">Tap twice to confirm. This deletes votes for good; pledges are never deleted here.</p>
+    <div class="ad-acts" id="resets"></div>
+  </section>
+  <p class="ad-foot">© 2026 Prequate Advisory · prequateadvisory.com · Refreshes every 5 seconds</p>
+</main>
+<script src="/js/survey.js?v=5fdb49d0"></script>
+<script src="/js/admin.js?v=978560b8"></script>
+<footer style="padding:24px;text-align:center;font-size:12px;opacity:.7">Engineered by <a href="https://www.linkedin.com/in/tanmayaroraaa/" target="_blank" rel="noopener">Tanmay Arora</a></footer>
+</body>
+</html>
