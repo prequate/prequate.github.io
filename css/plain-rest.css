@@ -1,0 +1,3 @@
+/* 8 Dec plain-and-few pass (owner): field, team, loop, roadmap, instant, blueprint, desk. Loaded last. */
+/* a closed toggle shows only its label (Chrome still lays out closed <details> content for text ranges) */
+:is(.fnotes,.ex,.dk,.bp-sec) details:not([open])>:not(summary){display:none}

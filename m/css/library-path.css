@@ -1,0 +1,49 @@
+/* The Library path (library-path.js): top picks, icons, lock / unlock tags, progress dots. Loaded last. */
+.lp .lb-sec-head { margin-bottom: var(--s4); }
+
+/* progress: lock, "4 of 29 open", one line, a dot per tool */
+.lp-prog { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: 0 0 var(--s5); padding: var(--s3) var(--s5); border-radius: 20px; background: #fff; box-shadow: var(--cardsh); }
+.lp-prog-ic { width: 26px; height: 26px; flex: none; fill: none; stroke: #D35F00; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lp-count { margin: 0; font-weight: 700; font-size: 1.0625rem; }
+.lp-count b { font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.lp-hint { margin: 0; font-size: .9375rem; color: #5A5A5A; flex: 1 1 14rem; }
+.lp-dots { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; flex: 1 1 100%; }
+.lp-dots li { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #C9C9C9; }
+.lp-dots li.is-open { border-color: #F96900; }
+.lp-dots li.is-done { background: #F96900; border-color: #F96900; }
+
+/* icon tile on every card */
+.lp-badge-ic { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: #FFF1E6; align-self: center; }
+.lp-ic { width: 22px; height: 22px; fill: none; stroke: #D35F00; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lp-unit .pp-head { align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); }
+.lp-unit .pp-num { display: none; }  /* numbers stop making sense once the order is a path */
+.lp-unit .sg-pc-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.lp-unit .sg-pc-job { flex: 1 1 10rem; }
+.pp-filter { display: none; }        /* group chips would show only locked cards; the path is the order now */
+
+/* the tag: Done / Use to unlock next / Next / Locked */
+.lp-tag { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 auto; padding: 4px 10px 4px 8px; border-radius: 999px; font-size: .8125rem; font-weight: 700; background: #F4F4F4; color: #3A3A3A; white-space: nowrap; }
+.lp-tag-ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lp-unit:not(.lp-locked):not(.lp-done) .lp-tag { background: #FFF1E6; color: #A84300; }
+.lp-done .lp-tag { background: #161616; color: #fff; }
+
+/* locked: icon, title and lock only; nothing to read */
+.lp-locked { opacity: .62; box-shadow: none; outline: 1.5px dashed #CFCFCF; outline-offset: -1.5px; }
+.lp-locked > :not(.pp-head):not(.sg-pc-head):not(.lb-fn-tag) { display: none; }
+.lp-locked .sg-pc-head > :not(.lp-badge-ic):not(.sg-pc-job):not(.lp-tag) { display: none; }
+.lp-locked .lp-badge-ic { background: #EDEDED; }
+.lp-locked .lp-ic { stroke: #8A8A8A; }
+.lp-next { opacity: 1; outline-color: #F96900; }
+.lp-next .lp-tag { background: #FFF1E6; color: #A84300; }
+.lb-grid > .lp-locked { align-self: start; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-new { animation: lp-in 1.2s ease-out; }
+  @keyframes lp-in { 0% { box-shadow: 0 0 0 0 rgba(249,105,0,.55); } 100% { box-shadow: 0 0 0 18px rgba(249,105,0,0); } }
+}
+/* 8 Dec audit: a short prompt card beside a tall protocol card was stretched into a big blank panel */
+.lp-grid{align-items:start}
+/* the brand link is a 44px tap target like the rest of the bar */
+.lb-brand{min-height:44px}
+/* 8 Dec audit (iPhone SE, WebKit): brand + Protocols + The pledge made the bar 343px on a 320px screen */
+@media (max-width:360px){.lb-nav a[href="#protocols"]{display:none}.lb-bar{gap:8px}}

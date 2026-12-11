@@ -1,0 +1,3 @@
+Customer,Invoice no,Invoice date,Amount (Rs incl GST),Credit days,Due date,Days overdue,Bucket,Disputed (Y/N),Step sent,Next step on
+Example Traders,INV-001,2026-10-01,125000,30,=C2+E2,"=MAX(0,TODAY()-F2)","=IF(G2=0,""Not due"",IF(G2<=30,""1-30"",IF(G2<=60,""31-60"",IF(G2<=90,""61-90"",""90+""))))",N,,
+,,,,,=IF(C3="","",C3+E3),"=IF(F3="","",MAX(0,TODAY()-F3))","=IF(G3="","",IF(G3=0,""Not due"",IF(G3<=30,""1-30"",IF(G3<=60,""31-60"",IF(G3<=90,""61-90"",""90+"")))))",,,

@@ -1,0 +1,188 @@
+/* Layout: the last word on spacing and fit (3 Dec, after the owner's review: "spacing is off, things overlap, things don't fit").
+   Loaded last. Fixes causes, not one-offs:
+   1. headlines: each word sits in a clipping box for its rise-in; with line-height 1.04 the box cut italic tails ("second" read "secona")
+   2. fixed bars were centred with transform, which reduced-motion rules strip, so they slid off-centre; centre with margins instead
+   3. sections: one spacing scale; content clears the header, chapter bar and bottom bar at every size
+   4. the cover fits the first screen on laptops and desktops */
+:root{--s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px}
+
+/* 1. headlines */
+.disp{line-height:1.12;letter-spacing:-.022em}
+.disp em{letter-spacing:0;padding-right:.06em}
+.kin .w{padding:.02em .12em .26em;margin:-.02em -.12em -.26em}
+.kick{margin-bottom:var(--s3)}
+.disp + .lede,.disp + p{margin-top:var(--s4)}
+.lede{line-height:1.55}
+
+/* 2. fixed bars: centred without transform */
+.chap{left:0!important;right:0!important;margin-inline:auto;width:max-content;max-width:calc(100% - 140px);transform:none;overflow-x:auto;scrollbar-width:none}
+.turn{left:0!important;right:0!important;margin-inline:auto;transform:none}
+@media (max-width:760px){.chap{left:8px!important;right:8px!important;width:auto;max-width:none;margin:0}body:has(#follow:not([hidden])) .chap{right:58px!important}}
+@media (min-width:761px) and (max-width:1180px){.chap button span{display:none}.chap button.on span{display:inline}}
+
+/* 3. sections: content starts below header + chapter bar, ends above the bottom bar. Centre only when there is room:
+   with justify-content:center a section taller than the screen spilled upward under the header. */
+.sc{justify-content:flex-start}
+.sc > .in{margin-block:auto}
+@media (min-width:761px){
+  .sc{padding-top:clamp(124px,15vh,148px);padding-bottom:clamp(110px,13vh,132px)}
+  .sc > .in{row-gap:var(--s5)}
+}
+@media (max-width:760px){.sc{padding-top:118px;padding-bottom:116px}}
+
+/* 4. the cover fits the first screen (laptop 1280x720 up to 1920x1080) */
+@media (min-width:981px){
+  .cover{padding-top:clamp(126px,15vh,148px);padding-bottom:clamp(140px,17vh,170px)}
+  .cover h1,.cover .disp{font-size:clamp(44px,min(5.4vw,8.2vh),104px);line-height:1.04}
+  .cover h1 .kin .w,.cover .kin .w{padding-bottom:.24em;margin-bottom:-.24em}
+  .cover .lede{font-size:clamp(15px,min(1.2vw,2.1vh),19px);margin-top:clamp(12px,2.4vh,24px);max-width:46ch}
+  .cover .cbtns{margin-top:clamp(14px,2.6vh,28px)}
+  .cover .rcpt.join{padding:clamp(14px,2.2vh,24px) clamp(16px,1.6vw,24px)}
+  .cover .jq img{width:min(100%,clamp(120px,22vh,210px));height:auto;margin-inline:auto;display:block}
+  .cover .steps{gap:clamp(6px,1.2vh,12px);margin-top:clamp(8px,1.4vh,16px);padding-top:clamp(8px,1.4vh,16px)}
+  .cover .rfoot{display:none}
+  .cover .ticker{display:none}
+}
+@media (min-width:981px) and (max-height:860px){
+  .cover .wk-l,.cover .wk-more,.cover .when,.cover .sl-feed{display:none!important}
+  .cover .steps span{font-size:12.5px}.cover .steps li span{line-height:1.35}
+  .cover .jq img{width:clamp(110px,19vh,160px)}
+  .cover .sl-live{margin-top:12px}.cover .sl-pills{flex-wrap:nowrap;gap:6px}.cover .sl-pill{flex:none;min-height:30px;padding:4px 11px 4px 9px;font-size:12.5px}
+}
+@media (min-width:981px) and (max-height:760px){.cover .steps li:nth-child(n) span{font-size:0}.cover .steps li span strong{font-size:14px}.cover .lede{max-width:52ch}}
+/* the scroll cue sat on the ticker; the bottom bar already says what to do */
+.sl-cue{display:none!important}
+
+/* header: dotted PREQUATE with a small AI, MASTERCLASS beside it */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.brand{gap:12px}
+.brand-dots{display:block;height:36px;width:auto;color:var(--chrome-fg);shape-rendering:geometricPrecision}
+.brand-dots .brand-ai{fill:var(--o,#F96900)}
+.brand-by{display:block!important;font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--chrome-fg2);padding-left:12px;line-height:20px}
+@media (max-width:760px){.brand-dots{height:25px}.brand-by{font-size:10px;letter-spacing:.18em;padding-left:9px}}
+@media (max-width:400px){.brand{gap:8px}.brand .brand-orb{display:none}.brand-dots{height:22px}.brand-by{font-size:9px;letter-spacing:.14em;padding-left:8px}}
+@media (max-width:350px){.brand-by{display:none!important}}
+
+/* phones: lesson tabs swipe sideways inside the page margin (they bled 2px past the screen edge) */
+@media (max-width:760px){.tabs{margin-inline:-16px!important;padding-inline:16px!important;max-width:calc(100% + 32px)}}
+
+/* loader: "The AI masterclass" was orange on the orange orb; white on a dark pill reads on any part of it */
+#intro .it{display:inline-block;padding:6px 18px;border-radius:999px;color:#FFFFFF;background:rgba(14,11,9,.78);box-shadow:0 0 0 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#intro .ih{text-shadow:0 2px 24px rgba(14,11,9,.55)}
+
+/* Open in my AI: locked until every tool is unlocked */
+[data-myai].is-locked{opacity:.62;filter:saturate(.5);box-shadow:none!important}
+[data-myai].is-locked span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4em;vertical-align:-.05em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0110 0v3h1v11H6V10zm2 0h6V7a3 3 0 00-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0110 0v3h1v11H6V10zm2 0h6V7a3 3 0 00-6 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+body:has(#files:not([hidden])) .toast{z-index:200}
+
+/* finale: Open in my AI is the main ask; the desk link steps back to the outline style */
+.fin-acts{flex-wrap:wrap}
+.fin-ai{border:0;font:inherit;font-weight:600;cursor:pointer;background:#F96900;color:#161616;box-shadow:0 14px 40px -12px rgba(249,105,0,.65)}
+.fin-ai:hover{background:#FF9633}
+.fin-acts .fin-go{background:rgba(255,255,255,.06);color:#F2F0EA;border:1px solid rgba(255,255,255,.26);box-shadow:none}
+.fin-acts .fin-go:hover{background:rgba(255,255,255,.12)}
+
+/* ---- fresh-eyes review fixes (3 Dec) ---- */
+/* dark header: brand.css .bar svg{color:var(--ink)} painted the dotted PREQUATE black on black */
+.bar svg.brand-dots{color:var(--chrome-fg)}
+/* phone dock: give the step label room */
+@media (max-width:560px){.turn .bp-meter span{display:none}.turn .bp-meter{padding-right:6px}.turn .ts{padding:0 9px;font-size:11px}}
+/* small grey notes were too faint on tinted sections */
+.count{color:var(--fg2)}
+.empty{color:var(--fg)}
+/* "Answer to flip this card" pulsed down to ~45% opacity; keep it readable */
+@keyframes hintSoft{50%{opacity:.72}}
+.fhint{animation-name:hintSoft}
+html:not(.light) .fhint{color:#FF9633}
+/* phone: two answers side by side left 90px for the words; stack them */
+@media (max-width:560px){.dz .opts.two,.opts.two{grid-template-columns:1fr}}
+/* inline Source links: keep the 44px tap area without pushing the line apart */
+.ex li a[href^="http"]:not(.cta){display:inline;min-height:0;padding:12px 0;margin:-12px 0}
+/* cover button grew a second line ("Unlocks at the end"); live.css fixed it at 46px */
+.cover .cta.myai-go{height:auto;min-height:46px}
+.nw{white-space:nowrap}
+/* what-if cards: words ran under the pick box in the corner */
+.sl-card .k,.sl-card .d{padding-right:34px}
+/* skill names never break mid-name */
+.skn{white-space:nowrap}
+/* dark mode: the room map stayed white while its cards went dark */
+html:not(.light) .t-paper[data-id="map"]{--bg:#0E0E0E;--fg:#F2F0EA;--fg2:#C9C4BC;--fg3:#A6A6A6;--line:#2A2A2A;--line2:#3A3A3A;--tile:#1C1C1C;--tileh:#242424;background:var(--bg);color:var(--fg)}
+
+/* header: PREQUATE AI on one line of dots, vertically centred with the orb and MASTERCLASS */
+.brand{display:inline-flex;align-items:center}
+.brand-dots{height:22px}
+.brand-by{line-height:1;align-self:center}
+@media (max-width:760px){.brand-dots{height:16px}}
+@media (max-width:400px){.brand-dots{height:14px}}
+/* cover button: label and "Unlocks at the end" always inside the pill */
+.cta.myai-go{height:auto!important;min-height:52px;padding:10px 22px;justify-content:center;line-height:1.15;max-width:100%}
+.cta.myai-go small{white-space:normal;line-height:1.2}
+
+
+/* live peers line under every vote */
+.count.peer{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--fg2);font-size:14px;line-height:1.4}
+.count.peer i{width:8px;height:8px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 0 rgba(29,185,84,.5);animation:peerPulse 1.8s ease-out infinite}
+.count.peer b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14833B}
+.count.peer strong{color:var(--fg);font-weight:600}
+@keyframes peerPulse{to{box-shadow:0 0 0 8px rgba(29,185,84,0)}}
+@media (prefers-reduced-motion:reduce){.count.peer i{animation:none}}
+/* cover receipt: a much bigger QR, and the 3 steps always explained */
+@media (min-width:981px){.cover .jq,.cover .jq img{width:clamp(170px,30vh,300px)}.cover .join{max-width:430px}}
+@media (min-width:981px) and (max-height:760px){.cover .steps li:nth-child(n) span{font-size:12px}.cover .steps li span strong{font-size:13.5px}}
+/* short laptop screens: keep the bigger QR but leave room above the dock; the address on one line */
+@media (min-width:981px) and (max-height:760px){.cover .jq,.cover .jq img{width:clamp(170px,26vh,230px)}}
+.cover .jq p{white-space:nowrap;font-size:11px;letter-spacing:0}
+/* field notes: source links were 43.998px tall (sub-pixel); round the tap target up */
+[data-id="field"] a[href^="http"]:not(.fno-try){min-height:45px}
+
+/* onboarding consent, and the instant report's size line */
+.gt-consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;line-height:1.4;text-align:left;color:var(--gt-ink,#F2F0EA);cursor:pointer}
+.gt-consent input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#F96900}
+.bp-size{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:rgba(249,105,0,.14);color:#FF9633;font-size:12.5px;font-weight:600}
+
+/* link out to Prequate for Startups */
+.lb-credits{margin:24px auto 0;max-width:760px;padding:28px;border-radius:28px;background:#161616;color:#F2F0EA;text-align:center}
+.lb-credits h2{margin:0 0 8px;font-size:clamp(22px,3.4vw,30px)}
+.lb-credits p{margin:0 0 14px;color:#C4C4C4}
+.lb-credits .sg-btn{display:inline-flex}
+
+.lb-credits h2 span{display:block;font-size:.62em;color:#FF9633;margin-top:4px}
+
+/* "Built for {name}" (8 Dec): left of the credit row, "Engineered by" right; one row on every screen */
+.eng.has-for{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.eng-for{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.eng-by{flex:none;white-space:nowrap}
+.eng-for b{margin-left:3px;font:700 11px/13px var(--sans);letter-spacing:.01em;color:#FFB36B}  /* plain type: a script face read 'Asha Rao' as 'Usha Kao' */
+.eng.has-for{padding-top:3px;padding-bottom:3px}
+html.light .eng-for b{color:#B4500A}
+/* 8 Dec audit: the cover's rotating feed sat under the bottom bar on desktop screens up to 940px tall */
+@media (min-width:981px) and (max-height:940px){.cover .sl-feed{display:none!important}}
+/* role names and two-word answers break between words, never at a hyphen ("Sales follow-/up") */
+.ex-role b,.opts button b,.opts button .k{text-wrap:balance}
+/* 8 Dec audit: every lesson tab and prompt button is a 44px tap target (they were 42px) */
+.pbtn,.tabs button{height:auto;min-height:44px}
+/* 8 Dec, owner: an icon beside every choice, Prequate x GAVS 2026 in the top bar at every width */
+.brand-co{display:inline-flex!important;align-items:center;gap:.4em;white-space:nowrap;font-weight:600;letter-spacing:.12em}
+.brand-co i{font-style:normal;font-weight:400;opacity:.6;letter-spacing:0}
+@media (max-width:1100px){.brand-co{font-size:11px;padding-left:9px}}
+@media (max-width:350px){.brand-co{font-size:9.5px;letter-spacing:.08em;padding-left:7px}}
+/* 8 Dec plain pass: shorter story screens */
+#lamblast:empty,#betn:empty,[data-count]:empty{display:none}
+@media (min-width:861px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}[data-id=map] .map2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){[data-id=map] .map2{grid-template-columns:1fr 1fr}}
+.csum{display:block}.csum b{display:block;margin:0;font-size:44px;font-weight:700;letter-spacing:-.04em;color:var(--em)}
+.vc .vtop{font-size:clamp(18px,1.6vw,24px)}
+.fbform.sent .pgtext{display:none}
+#pgwhere:empty{display:none}
+@media (min-width:861px){.mand.wi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mand.wi .k{display:flex;align-items:center}
+[data-id=map] .vc{min-height:0}
+/* the room-map card header is also called .vh, and the visually-hidden .vh utility above was hiding every function name */
+.vc>.vh{position:relative!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+.top5 li.wait::before{display:none}
+
+/* 11 Dec, owner: the dotted GAVS × PREQUATE mark (js/wordmark.js, shared with funding). One row on wide screens, stacked on phones. */
+.brand .brand-stack{display:none}
+.brand-dots .brand-x{opacity:.55}
+@media (max-width:620px){.brand .brand-row{display:none}.brand .brand-stack{display:block;height:34px;width:auto}}
+.bar .chipb.gifts{white-space:nowrap} /* 11 Dec: the wider GAVS × PREQUATE mark must not wrap "Toolkit 1/7" */

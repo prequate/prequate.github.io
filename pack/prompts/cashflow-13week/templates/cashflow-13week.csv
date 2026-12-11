@@ -1,0 +1,31 @@
+"13 weeks of cash (Prequate AI Asset Pack). Yellow cells are yours to fill. All amounts in Rs, as cash actually received or paid: invoice totals with GST, less TDS deducted; GST line = cash paid after input tax credit.",,,,,,,,,,,,,
+First Monday (date),,,,,,,,,,,,,
+"Cash in hand plus current and savings accounts today, book balance after bank reconciliation (cheques you issued are already taken off)",,,,,,,,,,,,,
+Lowest money still available I am comfortable with,,,,,,,,,,,,,
+CC or OD amount used today (type it as a positive number; 0 if you have none),,,,,,,,,,,,,
+,,,,,,,,,,,,,
+Week starting,=B2,=B7+7,=C7+7,=D7+7,=E7+7,=F7+7,=G7+7,=H7+7,=I7+7,=J7+7,=K7+7,=L7+7,=M7+7
+Opening position (cash minus CC used),=B3-B5,=B27,=C27,=D27,=E27,=F27,=G27,=H27,=I27,=J27,=K27,=L27,=M27
+MONEY IN,,,,,,,,,,,,,
+"Customer collections (cash, UPI, NEFT)",,,,,,,,,,,,,
+"Cheques and PDCs received, not yet deposited (in the week they clear)",,,,,,,,,,,,,
+Other money in,,,,,,,,,,,,,
+Total in,=SUM(B10:B12),=SUM(C10:C12),=SUM(D10:D12),=SUM(E10:E12),=SUM(F10:F12),=SUM(G10:G12),=SUM(H10:H12),=SUM(I10:I12),=SUM(J10:J12),=SUM(K10:K12),=SUM(L10:L12),=SUM(M10:M12),=SUM(N10:N12)
+MONEY OUT,,,,,,,,,,,,,
+"Suppliers: micro and small makers or service firms on Udyam (by the written agreed date, max 45 days; 15 days if nothing in writing)",,,,,,,,,,,,,
+Suppliers: others,,,,,,,,,,,,,
+Post-dated cheques you gave and have not yet entered in Tally (in the week they can be presented),,,,,,,,,,,,,
+"Salaries (net pay to staff; PF, ESI, professional tax and salary TDS in their own lines)",,,,,,,,,,,,,
+Rent and electricity,,,,,,,,,,,,,
+GST payment (check date with CA),,,,,,,,,,,,,
+TDS (check date with CA),,,,,,,,,,,,,
+"PF, ESI and professional tax (check dates with CA)",,,,,,,,,,,,,
+Loan EMI and interest,,,,,,,,,,,,,
+Advance tax (check date with CA),,,,,,,,,,,,,
+Other big payments,,,,,,,,,,,,,
+Total out,=SUM(B15:B25),=SUM(C15:C25),=SUM(D15:D25),=SUM(E15:E25),=SUM(F15:F25),=SUM(G15:G25),=SUM(H15:H25),=SUM(I15:I25),=SUM(J15:J25),=SUM(K15:K25),=SUM(L15:L25),=SUM(M15:M25),=SUM(N15:N25)
+Closing position (cash minus CC used),=B8+B13-B26,=C8+C13-C26,=D8+D13-D26,=E8+E13-E26,=F8+F13-F26,=G8+G13-G26,=H8+H13-H26,=I8+I13-I26,=J8+J13-J26,=K8+K13-K26,=L8+L13-L26,=M8+M13-M26,=N8+N13-N26
+"CC or OD you can draw this week: lower of limit and drawing power, the full amount, not what is left unused (0 if none; update monthly)",,=B28,=C28,=D28,=E28,=F28,=G28,=H28,=I28,=J28,=K28,=L28,=M28
+Money still available,=B27+B28,=C27+C28,=D27+D28,=E27+E28,=F27+F28,=G27+G28,=H27+H28,=I27+I28,=J27+J28,=K27+K28,=L27+L28,=M27+M28,=N27+N28
+Below comfort?,"=IF(B29<$B$4,""YES"","""")","=IF(C29<$B$4,""YES"","""")","=IF(D29<$B$4,""YES"","""")","=IF(E29<$B$4,""YES"","""")","=IF(F29<$B$4,""YES"","""")","=IF(G29<$B$4,""YES"","""")","=IF(H29<$B$4,""YES"","""")","=IF(I29<$B$4,""YES"","""")","=IF(J29<$B$4,""YES"","""")","=IF(K29<$B$4,""YES"","""")","=IF(L29<$B$4,""YES"","""")","=IF(M29<$B$4,""YES"","""")","=IF(N29<$B$4,""YES"","""")"
+Short? (nothing left even with the bank limit),"=IF(B29<0,""YES"","""")","=IF(C29<0,""YES"","""")","=IF(D29<0,""YES"","""")","=IF(E29<0,""YES"","""")","=IF(F29<0,""YES"","""")","=IF(G29<0,""YES"","""")","=IF(H29<0,""YES"","""")","=IF(I29<0,""YES"","""")","=IF(J29<0,""YES"","""")","=IF(K29<0,""YES"","""")","=IF(L29<0,""YES"","""")","=IF(M29<0,""YES"","""")","=IF(N29<0,""YES"","""")"

@@ -1,0 +1,128 @@
+/* Prequate brand, after compass-prequate.vercel.app: grey canvas, big rounded cards, Product Sans, one italic serif word,
+   orange #F96900, a dot lattice that draws itself. Loaded last, so it wins. */
+@font-face{font-family:"Product Sans";src:url(/fonts/ps-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Product Sans";src:url(/fonts/ps-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Product Sans";src:url(/fonts/ps-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Awesome Serif";src:url(/fonts/awesome-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"PS-fallback";src:local("Arial");size-adjust:98%;ascent-override:98%;descent-override:26%}
+
+:root{--sans:"Product Sans","PS-fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Awesome Serif",Georgia,serif;
+  --night:#161616;--ink:#161616;--paper:#FFFFFF;--slip:#FFFFFF;--o:#F96900;--o2:#FF9633;--o3:#D35F00;--canvas:#F0F0F0;--ease:cubic-bezier(.2,0,0,1)}
+html{background:var(--canvas)}
+body{background:var(--canvas);font-family:var(--sans)}
+
+/* every screen is a card on the canvas */
+.sc{margin:10px;border-radius:32px;min-height:calc(100vh - 20px);min-height:calc(100svh - 20px);clip-path:none!important;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.t-dark{--bg:#161616;--fg:#F2F0EA;--fg2:#C4C4C4;--fg3:rgba(242,240,234,.5);--tile:rgba(255,255,255,.055);--tileh:rgba(255,255,255,.09);--em:var(--o2)}
+.t-paper{--bg:#FFFFFF;--fg:#161616;--fg2:#5A5A5A;--fg3:#6B6B6B;--line:#E2E2E2;--line2:#D2D2D2;--tile:#F5F5F5;--tileh:#EFEFEF;--em:var(--o3)}
+.t-orange{--bg:var(--o);background:radial-gradient(90% 80% at 85% 0%,#FF9633 0%,#F96900 55%,#E85F00 100%)}
+.t-dark::before{background:radial-gradient(38% 42% at 82% 18%,rgba(249,105,0,.22),transparent 70%),radial-gradient(30% 30% at 10% 90%,rgba(255,150,51,.10),transparent 70%)}
+
+/* type: Product Sans, tight; the accent word is italic serif */
+.disp{font-weight:500;letter-spacing:-.04em;line-height:1}
+.disp em,.gh em{font-family:var(--serif);font-style:italic;font-weight:700;letter-spacing:-.01em;color:var(--em)}
+.t-orange .disp em{color:#fff;text-decoration:none}
+.kick{font-weight:500}
+.lede{font-weight:400}
+
+/* header: light, on the canvas, like Compass */
+.bar{background:rgba(240,240,240,.82);border-bottom:0;color:var(--ink);height:56px}
+.bar .brand img{filter:none}
+.bar .clock,.bar .meta,.bar .room{color:#5A5A5A}
+.bar .chipb{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #E2E2E2;border-radius:999px}
+.bar .chipb b{color:var(--o)}
+.bar .chipb.gifts{background:var(--ink);color:#fff;box-shadow:none}
+.bar .chipb.gifts b{color:var(--o2)}
+.bar svg{color:var(--ink)}
+#progi{background:var(--o)}
+
+/* chapter bar: white pills, active is ink */
+.chap{background:rgba(255,255,255,.9);border:0;box-shadow:0 10px 30px rgba(0,0,0,.08),inset 0 0 0 1px #E2E2E2;top:64px}
+.chap button{color:#5A5A5A}
+.chap button b{background:#F0F0F0;color:#5A5A5A}
+.chap button:hover{background:#F5F5F5;color:var(--ink)}
+.chap button.past b{background:rgba(249,105,0,.16);color:var(--o3)}
+.chap button.on{background:var(--ink);color:#fff}
+.chap button.on b{background:var(--o);color:#fff}
+
+/* cards inside screens */
+.rcpt{border-radius:24px;filter:none;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.rcpt::before,.rcpt::after{display:none}
+.t-paper .rcpt{box-shadow:0 20px 50px rgba(0,0,0,.08),inset 0 0 0 1px #E2E2E2}
+.opts button{border-radius:22px}
+.pbtn{border-radius:999px;font-family:var(--sans);font-weight:500}
+.turn{background:rgba(22,22,22,.92);border-radius:999px;border:0}
+
+/* cover: a Compass-style hero; the lattice draws itself inside the glow; the ticker sits low, clear of the bars */
+.cover .orb{opacity:.55}
+.lat{position:absolute;z-index:1;pointer-events:none;right:clamp(-60px,2vw,60px);top:50%;width:min(56vmin,560px);aspect-ratio:1;transform:translateY(-50%)}
+.lat svg{width:100%;height:100%;overflow:visible}
+.lat .ld{fill:#F2F0EA;opacity:0;animation:latDot .6s var(--ease) forwards;animation-delay:calc(1.6s + var(--r) * 120ms)}
+.lat .ll{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:latLine 5.5s cubic-bezier(.45,0,.2,1) 2.1s forwards;filter:drop-shadow(0 0 6px rgba(255,150,51,.9))}
+.lat .lg{fill:url(#latg)}
+@keyframes latDot{from{opacity:0;transform:scale(0)}to{opacity:.95;transform:none}}
+@keyframes latLine{to{stroke-dashoffset:0}}
+.lat .ld{transform-box:fill-box;transform-origin:center}
+.cover .cgrid{position:relative;z-index:2}
+.cover .rcpt.join{transform:rotate(-1.5deg)}
+.cover .ticker{top:auto;bottom:84px;border:0;background:transparent}
+.cover .disp{font-size:clamp(44px,min(6.4vw,10vh),108px)}
+
+/* lessons: headline, one line, skill card; the moving picture beside it */
+.lg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3.5vw,56px);align-items:center}
+.lg .disp{font-size:clamp(34px,min(4.4vw,7.4vh),72px)}
+.lg .lede{margin:14px 0 0;font-size:clamp(17px,1.35vw,21px);line-height:1.45;color:var(--fg2);max-width:34ch}
+.lv{min-width:0}
+.viz{width:100%;min-height:200px;border-radius:24px;position:relative}
+.viz>img{width:100%;border-radius:24px;display:block}
+.viz.wide{min-height:0}
+.lquiz{margin-top:clamp(18px,3vh,30px)}
+.lquiz .opts button{min-height:clamp(64px,9vh,92px)}
+.lno{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lno b{font-family:var(--serif);font-style:italic;font-weight:700;font-size:28px;color:var(--o2)}
+.lof{font-size:13px;color:var(--fg3)}
+
+/* skill card: a real skill, one click into Claude */
+.skc{margin-top:clamp(16px,2.6vh,26px);padding:16px 16px 14px;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);max-width:440px;position:relative;overflow:hidden}
+.skc::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(249,105,0,.28),transparent 70%);pointer-events:none}
+.skh{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.skn{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;color:var(--o3);background:rgba(249,105,0,.1);padding:4px 9px;border-radius:8px}
+.skt{font-size:12px;color:#6B6B6B}
+.skj{display:block;margin:10px 0 12px;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.skb{display:flex;flex-wrap:wrap;gap:8px}
+.school .skc .pbtn{background:#F0F0F0;color:var(--ink);box-shadow:none;height:40px;padding:0 16px;display:inline-flex;align-items:center}
+.school .skc .pbtn.main{background:var(--o);color:#fff}
+
+/* phones first */
+@media (max-width:980px){
+  .lg{grid-template-columns:1fr}
+  .lv{order:2}
+  .lat{position:relative;right:auto;top:auto;transform:none;width:min(78vw,340px);margin:0 auto -20px}
+}
+@media (max-width:760px){
+  .sc{margin:6px;border-radius:26px;min-height:calc(100svh - 12px)}
+  .chap{top:58px;background:#fff}
+  .lg .disp{font-size:clamp(30px,8.6vw,40px)}
+  .lg .lede{font-size:16.5px}
+  .skc{max-width:none}
+  .bar .chipb.gifts{background:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.lat .ld,.lat .ll{animation:none;opacity:1;stroke-dashoffset:0}}
+
+/* fixes after the first look */
+.bar .clock span,.bar .clock,.bar .room,.bar .room span,.bar .room b{color:#5A5A5A!important}
+.bar .clock b{color:var(--o)!important}
+.chead .artw{display:none}
+.chead.has-art{display:flex;flex-direction:column;gap:12px}
+@media (min-width:981px){
+  .cover .cgrid{grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(260px,24vw,380px)}
+  .lat{right:auto;left:45%;width:min(30vw,46vmin)}
+  .cover .rcpt.join{max-width:340px;justify-self:end}
+}
+@media (max-width:760px){
+  .follow{top:auto!important;bottom:84px!important;right:10px!important}
+  #followb span{display:none}
+  #followb{padding:0 12px!important;min-height:36px}
+}
+.cover .ticker{position:relative!important;top:auto!important;bottom:auto!important;left:auto;right:auto;margin:clamp(18px,4vh,40px) calc(-1 * var(--px)) 0;z-index:2}
+.cover .orb .disc{display:none}

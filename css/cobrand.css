@@ -1,0 +1,7 @@
+/* "Prequate x GAVS 2026" co-brand (8 Dec, owner): text only, no official GAVS logo in either repo. Shared byte for byte
+   with the funding site. Prequate leads through its own wordmark beside or above; the lockup names the event, and every
+   part is the same size at full contrast so GAVS 2026 never reads as a footnote. Size from the parent, colour from currentColor.
+   Markup: <span class="pqx"><b>AI masterclass</b><i aria-hidden="true">×</i><span>GAVS 2026</span></span> */
+.pqx{display:inline-flex;align-items:baseline;gap:.42em;white-space:nowrap;line-height:1;color:inherit}
+.pqx b,.pqx span{font-weight:700;font-size:1em;letter-spacing:.06em;text-transform:uppercase;opacity:1}
+.pqx i{font-style:normal;font-weight:400;opacity:.7}

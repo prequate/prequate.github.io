@@ -1,0 +1,59 @@
+/* owner: C1
+   The shared kit: the scene board, labels, the shared loop, chat and twin scenes (plan 2.10, 7.3).
+   Class prefix: kt-. Colours, durations, eases and fonts come from tokens.css only. Stage floors: text 2.4vw or more. */
+
+.kt-cv { position: absolute; inset: 0; display: block; pointer-events: none; }
+.kt-lbl { position: absolute; transform: translate(0, -50%); white-space: nowrap; color: var(--fg); font-weight: 600;
+  font-size: var(--fs-small); line-height: 1.1; pointer-events: none; }
+.kt-lbl.kt-center { transform: translate(-50%, -50%); text-align: center; }
+.kt-lbl.kt-right { transform: translate(-100%, -50%); text-align: right; }
+.kt-lbl-ink { color: var(--ink); }
+.kt-num { font-variant-numeric: tabular-nums; }
+.kt-big { font-size: var(--fs-num); font-weight: 800; letter-spacing: -.01em; }
+.kt-sm { font-size: var(--fs-small); font-weight: 400; color: var(--fg-2); }
+.kt-clock { transform: translate(-50%, -50%); font-size: var(--fs-num); font-weight: 800; color: var(--fg); }
+.kt-beat { display: inline-block; }
+
+/* The ledger page card (2.2): cream paper, hand-ruled lines, one red margin rule. CSS gradients, no image. */
+.kt-sheet { position: relative; background:
+    linear-gradient(to right, transparent 2.4em, var(--ledger) 2.4em, var(--ledger) calc(2.4em + 2px), transparent calc(2.4em + 2px)),
+    repeating-linear-gradient(to bottom, transparent 0 calc(1.6em - 1px), var(--rule) calc(1.6em - 1px) 1.6em),
+    var(--page);
+  color: var(--ink); border-radius: var(--r-card); padding: var(--s5) var(--s5) var(--s5) calc(2.4em + var(--s5)); }
+.kt-sheet-h { font-weight: 800; margin-bottom: var(--s3); }
+.kt-sheet-row { line-height: 1.6; }
+
+/* The chat window: allowed on the page surface only (2.1 rule 1). */
+.kt-chat { background: var(--card); color: var(--fg); border-radius: var(--r-sheet); overflow: hidden; display: flex; flex-direction: column;
+  border: 1px solid var(--rule); }
+.kt-chat-h { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s5); font-weight: 600; border-bottom: 1px solid var(--rule); }
+.kt-chat-dot { width: .6em; height: .6em; border-radius: var(--r-dot); background: var(--accent); }
+.kt-chat-badge { margin-left: auto; color: var(--accent); }
+.kt-chat-log { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); }
+.kt-msg { max-width: 86%; padding: var(--s3) var(--s4); border-radius: var(--r-card); line-height: 1.3; opacity: 0; transform: translateY(8px);
+  transition: opacity var(--t-base) var(--e-out), transform var(--t-base) var(--e-out); }
+.kt-msg.kt-in { opacity: 1; transform: none; }
+.kt-me { align-self: flex-end; background: var(--bg); }
+.kt-ai { align-self: flex-start; background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.kt-tab { display: grid; gap: 2px; }
+.kt-tr { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s3); }
+.kt-th { font-weight: 800; }
+
+/* stop 34: the policy page beside the chat */
+.kt-chatscene { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--s6); align-items: center;
+  padding: 31vh var(--pad) 12vh; font-size: var(--fs-small); }
+.kt-chatscene .kt-chat { align-self: stretch; }
+/* stop 40: one recorded file, or the build prompt typing */
+.kt-twin { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: var(--s4); padding: 26vh var(--pad) 12vh; font-size: var(--fs-small); }
+.kt-twin .kt-chat { width: min(100%, 64vw); }
+.kt-video { max-width: 100%; max-height: 100%; border-radius: var(--r-card); }
+.kt-twin-label { color: var(--fg-2); }
+
+@media (max-width: 720px) {
+  .kt-chatscene { grid-template-columns: 1fr; padding: 34vh var(--s4) 10vh; gap: var(--s4); }
+  .kt-chatscene .kt-sheet { display: none; }
+  .kt-twin { padding: 34vh var(--s4) 10vh; }
+  .kt-twin .kt-chat { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .kt-msg { transition: none; } }
+.kt-lbl-side { color: var(--fg); }

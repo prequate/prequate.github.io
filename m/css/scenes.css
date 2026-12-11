@@ -1,0 +1,114 @@
+/* owner: D
+   Function scenes (salesLine, lane, weeks, mondayPage) and the bars (plan 2.10, 7.3). Class prefix sc- (7.5).
+   Colours, durations, eases and fonts come from tokens.css only. The surface tokens (--fg, --fg-2, --card, --accent,
+   --ok, --warn) come from .floor / .page, so every rule here works on both.
+   Smallest word: --fs-small, which on the stage is 2.4vw (2.4). Words are placed by JS with transform only. */
+
+.sc-root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: layout paint; }
+.sc-cv { position: absolute; left: 0; top: 0; }
+.sc-layer { position: absolute; inset: 0; font-family: var(--f-sans); font-size: var(--fs-small); line-height: 1.15; color: var(--fg); }
+.sc-t { position: absolute; left: 0; top: 0; will-change: transform, opacity; transition: opacity var(--t-fast) linear; }
+
+/* plain labels */
+.sc-lab { color: var(--fg-2); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sc-lab.sc-bad, .sc-bad { color: var(--warn); }
+.sc-name { color: var(--fg); }
+.sc-q { color: var(--fg); font-weight: 800; }
+.sc-day { color: var(--fg); }
+.sc-col { color: var(--fg); font-weight: 800; }
+.sc-grp, .sc-optl, .sc-opt, .sc-tool, .sc-word { white-space: normal; text-align: center; text-wrap: balance; }
+.sc-tick { font-weight: 400; }
+.sc-big { color: var(--fg); font-weight: 800; }
+.sc-num { font-size: var(--fs-h); font-weight: 800; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-count { font-size: calc(var(--fs-h) * 1.4); }
+.sc-pooln { font-size: calc(var(--fs-h) * 1.6); }
+.sc-coln { font-size: var(--fs-lead); }
+.sc-mark { color: var(--accent); font-weight: 800; }
+.sc-mark2 { color: var(--fg); }
+.sc-foot { font-weight: 400; }
+.sc-top { color: var(--accent); font-weight: 800; }
+
+/* the chat window (17, 18): page surface only. Newest at the bottom; older lines slide up out of view. */
+.sc-chat {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s3);
+  padding: var(--s4); border-radius: var(--r-card); background: var(--card); overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--s7));
+          mask-image: linear-gradient(to bottom, transparent 0, #000 var(--s7));
+}
+.sc-bub { max-width: 92%; padding: var(--s2) var(--s4); border-radius: var(--r-card); line-height: 1.2; }
+.sc-me { align-self: flex-end; background: var(--bg); color: var(--fg); border-bottom-right-radius: var(--s1); }
+.sc-ai { align-self: flex-start; color: var(--fg); border: var(--stroke) solid var(--fg-2); border-bottom-left-radius: var(--s1); }
+.sc-old { opacity: .55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc-draft { border-color: var(--accent); }
+.sc-caret .sc-bub:not(.sc-old):last-of-type::after { content: ''; display: inline-block; width: .08em; height: 1em; margin-left: .06em; vertical-align: -.12em; background: var(--accent); }
+.sc-ok {
+  align-self: flex-start; padding: var(--s1) var(--s4); border-radius: 999px; border: var(--stroke) solid var(--accent);
+  color: var(--accent); font-weight: 800; transition: background var(--t-base) var(--e-out), color var(--t-base) var(--e-out);
+}
+.sc-ok::before { content: ''; display: inline-block; width: .5em; height: .28em; margin-right: .35em; border-left: .12em solid currentColor; border-bottom: .12em solid currentColor; transform: translateY(-.18em) rotate(-45deg); }
+.sc-ok.sc-on { background: var(--accent); color: var(--bg); }
+
+/* cards on either surface */
+.sc-card { padding: var(--s4) var(--s5); border-radius: var(--r-card); background: var(--card); color: var(--fg); }
+.sc-langs { display: flex; flex-direction: column; gap: var(--s3); pointer-events: auto; }
+.sc-samp { font-weight: 400; }
+.sc-switch { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sc-switch button, .sc-sw {
+  font: inherit; font-size: var(--fs-small); color: var(--fg); background: transparent; cursor: pointer;
+  border: var(--stroke) solid var(--fg-2); border-radius: 999px; padding: var(--s1) var(--s4); min-height: 1.6em;
+  transition: background var(--t-base) var(--e-out), color var(--t-base) var(--e-out), border-color var(--t-base) var(--e-out);
+}
+.sc-switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.sc-msg { margin: 0; font-size: var(--fs-small); line-height: 1.3; color: var(--fg); min-height: 3.9em; }
+.sc-rem { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3em; border-top: var(--stroke-stage) solid var(--accent); }
+.sc-rem b { font-weight: 800; color: var(--fg); }
+.sc-rem span { color: var(--fg-2); }
+.sc-rem i { display: block; flex-basis: 100%; height: .32em; margin-top: .4em; border-radius: 999px; background: var(--fg-2); opacity: .35; }
+.sc-rem i:last-child { flex-basis: 64%; }
+.sc-opt2 { display: flex; flex-direction: column; gap: var(--s2); white-space: normal; }
+.sc-opt2 b { font-size: var(--fs-h); line-height: 1; color: var(--accent); }
+.sc-opt2 span { line-height: 1.2; }
+
+/* stop 27: the switch the presenter flips, and two totals one digit apart */
+.sc-toggle { pointer-events: auto; }
+.sc-sw { display: inline-flex; align-items: center; gap: var(--s3); padding: var(--s1) var(--s4) var(--s1) var(--s2); }
+.sc-knob { position: relative; width: 2.1em; height: 1.15em; border-radius: 999px; background: var(--fg-2); flex: none; transition: background var(--t-base) var(--e-out); }
+.sc-knob::after { content: ''; position: absolute; top: .15em; left: .15em; width: .85em; height: .85em; border-radius: 50%; background: var(--bg); transition: transform var(--t-base) var(--e-out); }
+.sc-sw[aria-checked="true"] .sc-knob { background: var(--warn); }
+.sc-sw[aria-checked="true"] .sc-knob::after { transform: translateX(.95em); }
+.sc-tots { display: flex; flex-direction: column; gap: var(--s4); }
+.sc-totl { color: var(--fg-2); font-weight: 600; }
+.sc-totn { font-size: var(--fs-h); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-diff { position: relative; display: inline-block; }
+.sc-diff::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 1.25em; height: 1.25em; border-radius: 50%;
+  border: var(--stroke-stage) solid var(--accent); transform: translate(-50%, -50%) scale(.2); opacity: 0; width: 1.05em; height: 1.05em;
+  transition: transform var(--t-slow) var(--e-out), opacity var(--t-base) linear;
+}
+.sc-diff.sc-on::after { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+/* stop 37: the Monday page, a page surface lying on the floor */
+.sc-mpage {
+  display: flex; flex-direction: column; gap: var(--s2); padding: var(--s5); border-radius: var(--r-card);
+  color: var(--ink); overflow: hidden;   /* the paper and its red margin are drawn on the canvas, under the five dots */
+}
+.sc-mhead { font-weight: 800; font-size: var(--fs-lead); color: var(--ink); padding-left: var(--s4); }
+.sc-mrow { flex-shrink: 0; padding: var(--s1) 0 var(--s1) 2.2em; border-bottom: 1px solid var(--rule); color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-mrow.sc-red { color: var(--ledger); }
+.sc-note { margin-top: auto; padding-left: var(--s4); color: var(--ink-2); font-weight: 400; line-height: 1.2; }
+.sc-note div { min-height: 1.2em; }
+
+/* stop 30: four switches that turn to the hall's most common answer */
+.sc-swrow { display: flex; flex-direction: column; gap: var(--s1); }
+.sc-swq { color: var(--fg-2); font-weight: 600; }
+.sc-swa {
+  align-self: flex-start; max-width: 100%; padding: var(--s1) var(--s4); border-radius: 999px; border: var(--stroke) solid var(--fg);
+  font-weight: 800; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sc-flip { animation: sc-flip var(--t-slow) var(--e-out); }
+@keyframes sc-flip { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-t, .sc-ok, .sc-switch button, .sc-knob, .sc-knob::after, .sc-diff::after { transition: none; }
+  .sc-flip { animation: none; }
+}

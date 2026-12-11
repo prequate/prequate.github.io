@@ -1,0 +1,48 @@
+/* 8 Dec plain-and-few pass (owner): layout for the shorter school screens. Loaded last.
+   One idea per lesson: a big headline, one picture, one skill button, one yes/no check. */
+
+/* level + lesson dots (the dots carry no words; each has an aria-label) */
+.school .chead{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+.school .chead .kick{font-size:clamp(15px,1.2vw,18px)}
+.school .tabs{flex-wrap:nowrap;gap:0;margin:0!important;padding:0!important;overflow:visible;max-width:none}
+.school .tabs button{min-width:0;width:auto;height:44px;min-height:44px;padding:0 5px;border-radius:10px;background:none;box-shadow:none;justify-content:center;color:var(--fg2)}
+.school .tabs button::before{content:"";display:block;width:22px;height:8px;border-radius:99px;background:currentColor;opacity:.3;transition:width .3s,opacity .3s,background .3s}
+.school .tabs button.done::before{background:#3FBF6E;opacity:1}
+.school .tabs button[aria-selected="true"]{background:none!important;box-shadow:none!important}
+.school .tabs button[aria-selected="true"]::before{width:44px;background:var(--o);opacity:1}
+.school .tabs .tick{display:none!important}
+
+/* headline + picture */
+.school .lg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.school .lv .viz{max-width:620px;margin-left:auto}
+.school h2.disp{font-size:clamp(40px,min(4.8vw,8.4vh),84px);line-height:1.02;max-width:11ch}
+
+/* the skill: its name, one labelled button, icon buttons for copy and install */
+.school .skc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;width:fit-content;max-width:100%;margin-top:clamp(20px,3.4vh,34px);padding:10px;border-radius:20px}
+.school .skc::after{display:none}
+.school .skn{font-size:13px;overflow-wrap:anywhere}
+.school .skb{flex-wrap:nowrap;gap:8px}
+.school .skc .pbtn{height:44px;min-height:44px;padding:0 18px;font-size:15px;font-weight:700}
+.school .pbtn.icb{width:44px;padding:0!important;justify-content:center}
+.school .sv{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* the check: one short question, two big answers */
+.school .lquiz .qq{font-size:clamp(20px,1.9vw,28px);line-height:1.25;margin-bottom:14px}
+.school .lquiz .opts button{min-height:clamp(60px,8vh,84px)}
+
+/* previous / next: round arrows */
+.school .pnav{justify-content:flex-end;gap:12px}
+.school .pnav .pbtn.icb{width:56px;height:56px;min-height:56px;border-radius:50%;display:inline-grid;place-items:center}
+.school .pnav .sv{width:24px;height:24px}
+
+/* the agent team picture: keep the moving panes, drop its labels and caption here (full screen keeps them) */
+.school .viz .ag-tabs,.school .viz .ag-bar span,.school .viz .ag-n,.school .viz .ag-foot,.school .viz .ag-cap,.school .viz .ag-h,.school .viz .ag-ls{display:none}
+
+@media (max-width:760px){
+  .school .lg{grid-template-columns:1fr}
+  .school h2.disp{font-size:clamp(36px,10.5vw,46px)}
+  .school .skc{display:grid;width:100%}
+  .school .skn{justify-self:start}
+  .school .skc .pbtn{white-space:nowrap}
+  .school .skc .pbtn.main{flex:1;justify-content:center}
+}

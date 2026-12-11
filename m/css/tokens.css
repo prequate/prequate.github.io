@@ -1,0 +1,117 @@
+/* owner: B
+   The only file that defines a colour, a duration, an ease or a font (plan 7.5).
+   Sources: colour 2.3, type 2.4, motion 2.8, layers and space 7.5.
+   Contrast of every text pair is checked by qa/0/contrast.mjs (4.5 to 1 or better). */
+
+/* Fonts: self-hosted, subset to Latin plus the rupee sign. SIL Open Font Licence, files beside them. */
+@font-face { font-family: 'Anek Latin'; src: url('/m/fonts/anek-latin-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Anek Latin'; src: url('/m/fonts/anek-latin-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Anek Latin'; src: url('/m/fonts/anek-latin-800.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('/m/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  /* Colour. OWNER RULING 5 (2 Dec 2026, inputs/brand/STYLE.md, PQKIT): orange #FF6900 is the only accent;
+     dark grey and near-black at night, white and light grey by day. Token names are the contract (7.5) and keep
+     their old meaning: "ledger" is now the old way in grey, the orange line is the new way. */
+  --floor: #161616;                       /* near-black: the stage and night surfaces */
+  --floor-2: #2F2F2F;                     /* PQKIT dark grey (#333333, Pantone 447 C) a shade deeper so orange text on it passes 4.5:1 */
+  --oxide: #6B2A00;                       /* deep orange, for the dim warm parts of the floor only */
+  --flour: #FFFFFF;                       /* pure white */
+  --flour-2: rgba(255, 255, 255, .72);    /* never fainter than this */
+  --line: #FF6900;                        /* PQKIT orange (Pantone 1505 C): the line, the dot, the one accent */
+  --line-press: #E05C00;
+  --page: #E5E5E5;                        /* PQKIT light grey (Pantone P 179-2 C): the day surface */
+  --page-2: #FFFFFF;                      /* white cards on the light grey */
+  --rule: rgba(34, 34, 34, .12);
+  --ledger: #333333;                      /* the old way: grey, never red (ruling 5: no other hues) */
+  --ink: #222222;
+  --ink-2: rgba(34, 34, 34, .72);
+  --line-ink: #A84300;                    /* orange text or line on the page: #FF6900 is 2.3:1 on light grey, so text uses this */
+  --good-floor: #6FD6AE;                  /* status only (right or wrong, online): small, always with a word or shape [OWNER TO CONFIRM under ruling 5] */
+  --good-page: #1C6D50;
+  --bad-floor: #FF6B5E;
+  --bad-page: #9E1B1E;                    /* always hollow as well as red */
+  --black: #000;                          /* the stage's black screen (B) only */
+  --scrim: rgba(22, 22, 22, .86);         /* behind captions and dialogs on the floor */
+  /* The brand dot: a soft-focus orange orb, sharp-ish core, long falloff. The one luminous thing (ruling 5). */
+  --orb: radial-gradient(circle closest-side, #FF6900 0%, #FF6900 30%, rgba(255, 105, 0, .62) 52%, rgba(255, 105, 0, .22) 76%, rgba(255, 105, 0, 0) 100%);
+  --orb-blur: 6px;
+
+  /* Type (2.4). Numbers use tabular figures of the same family. */
+  --f-sans: 'Anek Latin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --fs-hero: clamp(28px, 8.5vw, 44px);    /* phone headline; the stage overrides below */
+  --fs-h: 1.5rem;
+  --fs-lead: 1.25rem;
+  --fs-body: 1.125rem;                    /* 18 px, in rem so the phone's large-font setting is honoured */
+  --fs-small: 1rem;
+  --fs-num: clamp(40px, 12vw, 64px);
+
+  /* Space (7.5) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --pad: clamp(16px, 5vw, 96px);
+  --track-kicker: .16em;                  /* small orange caps labels ("ABOUT CEREBRA" style) */
+
+  /* Shape (7.5) */
+  --r-dot: 50%;
+  --r-card: 28px;                        /* ruling 5: large rounded cards */
+  --r-sheet: 32px;
+  --r-field: 14px;
+  --stroke: 2px;
+  --stroke-stage: 4px;
+  --dot-stage: 10px;
+  --tap: 56px;                            /* primary button height on the phone */
+  --chip: 48px;                           /* chip height, two-column grid, 8 px gap */
+
+  /* Motion (2.8) */
+  --t-fast: 160ms;
+  --t-base: 320ms;
+  --t-slow: 720ms;
+  --t-scene: 1200ms;
+  --t-focus: 900ms;                       /* focus pull: blur to sharp, the signature transition (ruling 5) */
+  --focus-blur: 18px;
+  --e-out: cubic-bezier(.16, 1, .3, 1);
+  --e-inout: cubic-bezier(.65, 0, .35, 1);
+  --e-draw: linear;
+
+  /* Layers (7.5) */
+  --z-floor: 0; --z-slide: 10; --z-thread: 20; --z-ui: 30; --z-sheet: 40; --z-veil: 50; --z-top: 60;
+
+  /* Safe area */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* The stage and the free-scroll deck on a big screen. Projector floors (2.4): nothing under 2.4vw. */
+:root[data-mode="stage"], :root[data-mode="notes"], :root[data-mode="free"] {
+  --fs-hero: clamp(56px, 6.2vw, 128px);
+  --fs-h: clamp(36px, 3.6vw, 72px);
+  --fs-lead: clamp(28px, 2.8vw, 56px);
+  --fs-body: max(1.125rem, 2.4vw);
+  --fs-small: max(1rem, 2.4vw);
+  --fs-num: clamp(72px, 9vw, 180px);
+}
+/* Free scroll on a phone keeps phone sizes. */
+@media (max-width: 720px) {
+  :root[data-mode="free"] {
+    --fs-hero: clamp(28px, 8.5vw, 44px); --fs-h: 1.5rem; --fs-lead: 1.25rem;
+    --fs-body: 1.125rem; --fs-small: 1rem; --fs-num: clamp(40px, 12vw, 64px);
+  }
+}
+
+/* Surfaces (2.2). Components read these, so they work on both. */
+.floor {
+  --bg: var(--floor); --fg: var(--flour); --fg-2: var(--flour-2); --card: var(--floor-2);
+  --accent: var(--line); --ok: var(--good-floor); --warn: var(--bad-floor);
+  --good: var(--good-floor); --bad: var(--bad-floor);
+}
+.page {
+  --bg: var(--page); --fg: var(--ink); --fg-2: var(--ink-2); --card: var(--page-2);
+  --accent: var(--line-ink); --ok: var(--good-page); --warn: var(--bad-page);
+  --good: var(--good-page); --bad: var(--bad-page);
+}
+
+/* Reduced motion (2.8): every transition is a 150 ms cross-fade. Durations collapse here. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-base: 150ms; --t-slow: 150ms; --t-scene: 150ms; --t-focus: 150ms; --focus-blur: 0px; }
+}

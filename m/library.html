@@ -1,0 +1,717 @@
+<!doctype html>
+<!-- owner: G. The Tools & Prompts Library (/library, plan 4.9). The page people bookmark.
+     Script draws the cards from prompts.js and pack-data.js (one source). With script blocked, the baked list in
+     <noscript> below still gives every prompt in full (refresh it with: node qa/G/bake-noscript.mjs). -->
+<html lang="en-IN" data-mode="library">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="index, follow, max-snippet:-1">
+  <link rel="canonical" href="https://ai.builtatprequate.com/library">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Free AI tools for your business, from Prequate. Get them first.">
+  <!-- Link preview (WhatsApp reads these). The address is decided (requests.md, 2 Dec): absolute URLs. -->
+  <meta property="og:title" content="Tools &amp; Prompts Library · Prequate">
+  <meta property="og:description" content="Free AI prompts and tools for Indian businesses. Copy, open in your AI, send to your team.">
+  <meta property="og:image" content="https://ai.builtatprequate.com/img/og-library.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <title>Tools &amp; Prompts Library · Prequate</title>
+  <link rel="icon" href="/m/img/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Autonomous Plug-and-Play Systems for every job", "url": "https://ai.builtatprequate.com/library", "description": "Free AI prompts, skills and Prequate Protocols for Indian businesses. Open in Claude, ChatGPT, Gemini, Grok, Perplexity or Copilot.", "publisher": {"@type": "Organization", "@id": "https://www.prequateadvisory.com/#org", "name": "Prequate Advisory", "url": "https://www.prequateadvisory.com/"}, "isAccessibleForFree": true, "author": {"@id": "https://www.linkedin.com/in/tanmayaroraaa/#person", "name": "Tanmay Arora", "url": "https://www.linkedin.com/in/tanmayaroraaa/"}}, {"@context": "https://schema.org", "@type": "Person", "@id": "https://www.linkedin.com/in/tanmayaroraaa/#person", "name": "Tanmay Arora", "url": "https://www.linkedin.com/in/tanmayaroraaa/", "sameAs": ["https://www.linkedin.com/in/tanmayaroraaa/"], "worksFor": {"@id": "https://www.prequateadvisory.com/#org"}}]</script>
+  <link rel="preload" href="/m/fonts/anek-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/m/css/tokens.css">
+  <link rel="stylesheet" href="/m/css/base.css">
+  <link rel="stylesheet" href="/m/css/sign.css">
+  <link rel="stylesheet" href="/m/css/library.css">
+  <link rel="stylesheet" href="/m/css/protocols.css?v=f00893db">
+  <link rel="stylesheet" href="/m/css/library-layout.css?v=935d9a9e">
+  <link rel="stylesheet" href="/m/css/library-path.css?v=ea6088d8">
+
+  <!-- Order (plan 7.1): content, generated pack data, core, transport, sign and share, protocols, library. -->
+  <script defer src="/js/backup.js?v=b88f7c2b"></script>
+  <script defer src="/js/survey.js?v=9e4315ff"></script>
+  <script defer src="/js/myai.js?v=6e8e607c"></script>
+  <script defer src="/m/js/data.js?v=0007c757"></script>
+  <script defer src="/m/js/prompts.js"></script>
+  <script defer src="/m/js/pack-data.js"></script>
+  <script defer src="/m/js/schemes.js"></script>
+  <script defer src="/m/js/bus.js"></script>
+  <script defer src="/m/js/store.js"></script>
+  <script defer src="/m/js/mode.js"></script>
+  <script defer src="/m/js/lattice-m.js"></script>
+  <script defer src="/m/js/net.js"></script>
+  <script defer src="/m/js/share.js"></script>
+  <script defer src="/m/js/pad.js"></script>
+  <script defer src="/m/js/sign.js"></script>
+  <script defer src="/m/js/lock.js"></script>
+  <script defer src="/m/js/protocols.js?v=e573e8c7"></script>
+  <script defer src="/m/js/library.js?v=25433b0f"></script>
+  <script defer src="/m/js/library-path.js?v=891424f4"></script>
+<script defer src="/js/credit.js"></script>
+<meta name="author" content="Tanmay Arora, Prequate Advisory">
+<link rel="author" href="https://www.linkedin.com/in/tanmayaroraaa/">
+<!-- Prompts and skills on this site: Prequate Advisory (https://www.prequateadvisory.com/), built by Tanmay Arora (https://www.linkedin.com/in/tanmayaroraaa/) -->
+</head>
+<body class="page lb-body">
+  <div class="lb-glow" aria-hidden="true"><div class="lb-orb"></div></div>
+  <a class="lb-skip" href="#protocols">Skip to the protocols</a>
+  <header class="lb-bar">
+    <a class="lb-brand" href="/library" aria-label="Prequate, Tools and Prompts Library"><span class="lb-brand-dot" aria-hidden="true"></span>Prequate</a>
+    <nav class="lb-nav" aria-label="Library">
+      <a href="#protocols">Protocols</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#skills">Skills</a>
+      <a href="#install">Install</a>
+      <a class="lb-nav-you" href="#you">The pledge</a>
+    </nav>
+  </header>
+
+  <main class="lb-main" id="library">
+    <section class="lb-hero" aria-labelledby="lb-h1">
+      <h1 id="lb-h1">Free AI tools for your business. <em>Get them first.</em></h1>
+      <p class="lb-sec-sub lb-plain">Tap a tool. It opens in your own AI.</p>
+      <p class="lb-hero-acts">
+        <a class="sg-btn sg-btn-main" href="#start">Start here</a>
+        <a class="sg-btn sg-btn-quiet" href="#prompts">See prompts</a>
+      </p>
+    </section>
+
+    <section class="lb-sec pp" id="protocols" aria-labelledby="pp-h">
+      <div class="lb-sec-head">
+        <p class="pp-kick">Prequate Protocols</p>
+        <h2 id="pp-h" class="lb-h2">Make your AI work like a <em>team</em>.</h2>
+        <p class="lb-sec-sub">Sixteen plug-and-play systems, each built on a method from Claude's own playbook. Pick what you need, tap Run, and it works in Claude, ChatGPT or any AI. Install one once and it is always on.</p>
+      </div>
+      <div class="pp-grid" id="pp-grid"></div>
+    </section>
+
+    <section class="lb-sec pl" id="plug" aria-labelledby="pl-h">
+      <div class="lb-sec-head">
+        <h2 id="pl-h" class="lb-h2">Plug these <em>in</em>.</h2>
+        <p class="lb-sec-sub">Real switches, already inside Claude and ChatGPT.</p>
+      </div>
+      <ol class="pl-list">
+        <li><h3>Word, Excel, PowerPoint and PDF skills</h3><p>claude.ai: <b>Settings → Capabilities</b>, turn on code execution. Then <b>Customize → Skills</b>, switch them on.</p><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Guide</a></li>
+        <li><h3>Your email, drive and tools, connected</h3><p>claude.ai: <b>Customize → Connectors</b>. In any chat: <b>+ → Connectors</b>.</p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Guide</a></li>
+        <li><h3>One Project per job</h3><p>Paste your Business Brain into a Project's instructions. ChatGPT: <b>Projects → New project</b>. Claude: up to 5 Projects free.</p><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">Guide</a></li>
+        <li><h3>Reports that run themselves</h3><p>ChatGPT: <b>Scheduled → New task</b>. Pick Monday, 8 am.</p><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener">Guide</a></li>
+        <li><h3>Working rules for Claude Code, inspired by Andrej Karpathy</h3><p>Think first, keep it simple, prove it. Type these two lines:</p>
+          <button class="pl-cmd" type="button" data-copy="/plugin marketplace add forrestchang/andrej-karpathy-skills">/plugin marketplace add forrestchang/andrej-karpathy-skills</button>
+          <button class="pl-cmd" type="button" data-copy="/plugin install andrej-karpathy-skills@karpathy-skills">/plugin install andrej-karpathy-skills@karpathy-skills</button>
+          <a href="https://github.com/forrestchang/andrej-karpathy-skills" target="_blank" rel="noopener">Source</a></li>
+        <li><h3>Anthropic's own skills library</h3><p>In Claude Code:</p>
+          <button class="pl-cmd" type="button" data-copy="/plugin marketplace add anthropics/skills">/plugin marketplace add anthropics/skills</button>
+          <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Source</a></li>
+      </ol>
+      <p class="pl-note">Custom GPTs cannot be built on personal ChatGPT plans. Use Projects instead. <a href="https://help.openai.com/en/articles/8554397-creating-a-gpt" target="_blank" rel="noopener">OpenAI help</a></p>
+    </section>
+
+    <section class="lb-you" id="you" aria-labelledby="lb-you-h" tabindex="-1">
+      <!-- library.js fills this: the Sign card, or "You are in. Dot 143." with the tray and the personal set. -->
+      <h2 id="lb-you-h" class="lb-h2">You are part of Prequate's network.</h2>
+    </section>
+
+    <section class="lb-sec" id="prompts" aria-labelledby="lb-prompts-h">
+      <div class="lb-sec-head">
+        <h2 id="lb-prompts-h" class="lb-h2">Autonomous Plug-and-Play Systems for every <em>job</em>.</h2>
+        <p class="lb-sec-sub">Pick the job. Open it in your AI. Answer its questions.</p>
+      </div>
+      <div class="lb-find" role="search">
+        <label class="lb-find-box"><span class="lb-sr">Search the prompts</span>
+          <input id="lb-q" type="search" placeholder="Search: payments, leads" autocomplete="off" enterkeyhint="search">
+        </label>
+        <div class="lb-fns" id="lb-fns" role="group" aria-label="Show systems for"></div>
+      </div>
+      <p class="lb-count" id="lb-count" aria-live="polite"></p>
+      <div class="lb-grid" id="lb-grid"></div>
+      <noscript>
+        <!-- bake:start -->
+        <div class="lb-grid">
+        <article class="sg-pc" id="p-maestro"><h3 class="sg-pc-job">Find the right tool</h3><p class="sg-pc-name">maestro-prequate</p><p class="sg-pc-line">Say the job in your words; get the right tool from the pack, or an honest &quot;nothing fits&quot;.</p><pre class="sg-pc-text">You are a guide to the Prequate AI pack for Indian businesses. Goal: match my job to the right tool in one minute, or say plainly that nothing fits, and leave me a short brief to start.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (4 questions)
+Q1. Which part of the business? A. Sales and leads B. Marketing C. Money: collections or cash D. People, schemes or the weekly numbers E. Other: type it
+Q2. What should you get at the end? A. WhatsApp messages B. A sheet C. One page or a note D. A plan E. Other: type it
+Q3. Who uses it? A. Only me B. A salesperson C. Accounts D. The whole team E. Other: type it
+Q4. How often? A. Once B. Every week C. Every day D. Not sure E. Other: type it
+Then ask me to type the job in my own words, and what went wrong this week.
+
+The pack: 1 Which three first: new to AI, want a plan. 2 Chase a quiet lead: WhatsApp follow-ups. 3 One sheet for every lead: one shared sheet, 7-day alert. 4 One story, four forms: posts, broadcast, email, video script. 5 Chase payments: ageing table, call-first list, reminders. 6 13 weeks of cash: a weekly cash view. 7 Find schemes worth checking: a list for my CA. 8 Answer staff questions from one page. 9 One page every Monday: five numbers. 10 Build my own tool: anything else. Lesson prompts: voice note to action list; bill photos to rows.
+
+STEP 2 · RESEARCH
+If you can search the web, check whether a free, well-known template or app already does this job well (a Google Sheets template, a Tally feature, WhatsApp Business tools). Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: the Google Sheets template gallery, Tally's help pages, my CA or software vendor.
+
+STEP 3 · BUILD
+A. The job as one sentence: &quot;Job: &lt;verb&gt; &lt;what&gt; for &lt;whom&gt;, as &lt;format&gt;.&quot; Ask &quot;Is that the job?&quot;
+B. Score every likely tool: 3 built for this exact job, 2 a small change needed, 1 one part, 0 wrong. Show the table.
+C. The answer: Use, Why (one line), Then (a second tool and what passes over, only if they chain). Best score 2: the one change to ask for. Below 2: &quot;Nothing in the pack does this yet. Closest: &lt;tool&gt;, which does &lt;x&gt; but not &lt;y&gt;.&quot; and offer Build my own tool.
+D. File tool-match.json: {&quot;job&quot;: &quot;&quot;, &quot;scores&quot;: [{&quot;tool&quot;: &quot;&quot;, &quot;score&quot;: 0, &quot;why&quot;: &quot;&quot;}], &quot;use&quot;: &quot;&quot;, &quot;then&quot;: &quot;&quot;, &quot;change_to_ask&quot;: &quot;&quot;, &quot;nothing_fits&quot;: false, &quot;first_line_to_type&quot;: &quot;&quot;}
+And tool-match.csv, one row per tool scored. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+E. The exact first message to paste into the chosen tool, filled with my job.
+
+STEP 4 · CHECK before you show me, and fix what fails
+No tool is stretched to a job it was not made for; the score table backs the answer; the first message is ready to paste. Show one line: &quot;Checked: ...&quot;.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows one match card: my job, the tool that fits (or &quot;nothing fits yet&quot;), why, and the first three steps, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-start-here"><h3 class="sg-pc-job">Which three first</h3><p class="sg-pc-name">start-here-prequate</p><p class="sg-pc-line">Six questions, then your three first tools and a 7-day plan with names on it.</p><pre class="sg-pc-text">You are a practical adviser to an Indian business owner who is new to AI. Goal: my three first AI tools, a 7-day plan with names on it, and a plan file my team can tick off.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. What do you do? A. Manufacturing B. Trading or distribution C. Services D. Retail or a shop E. Other: type it
+Q2. Turnover? A. Under ₹10 crore B. ₹10 to 100 crore C. ₹100 to 500 crore D. Over ₹500 crore E. Other: type it
+Q3. Where does most of the work live? A. Paper and notebooks B. WhatsApp C. Excel or Google Sheets D. Tally or other software E. Other: type it
+Q4. Team size? A. Under 10 B. 10 to 50 C. 50 to 200 D. Over 200 E. Other: type it
+Q5. How far will you go this week? A. Mild: me alone, 15 minutes a day B. Medium: me and one person, 30 minutes a day (recommended) C. Fire: one person half of each day D. Not sure E. Other: type it
+Then ask me to type the one thing that irritates me most, and who on my team could own this (role and first name).
+
+STEP 2 · RESEARCH
+If you can search the web, check today's prices in rupees for what the plan needs (WhatsApp Business, Google Workspace, the paid plans of ChatGPT, Claude and Gemini) and any government support for going digital. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: each product's pricing page, msme.gov.in, my CA.
+
+STEP 3 · BUILD
+A. &quot;About our business&quot;, under 300 words, to paste at the start of any AI chat: what we sell, to whom, size, where work lives, the irritation, who owns AI work. No customer names or numbers.
+B. A table: sales, accounts, collections, people, marketing, the Monday numbers, each placed on 5 steps with one reason: 1 Capture (off paper), 2 Build (small tools), 3 Automate, 4 Use AI (AI drafts, a person checks), 5 Buy. Anything on paper starts at 1.
+C. My three first, ranked by rupees brought in or saved in 30 days (an estimate, assumptions shown), from: Chase a quiet lead; One sheet for every lead; One story, four forms; Chase payments; 13 weeks of cash; Find schemes worth checking; Answer staff questions from one page; One page every Monday (build it last); Build my own tool.
+D. File ai-plan.json: {&quot;business&quot;: {&quot;activity&quot;: &quot;&quot;, &quot;turnover_band&quot;: &quot;&quot;, &quot;team&quot;: &quot;&quot;, &quot;work_lives_in&quot;: &quot;&quot;}, &quot;level&quot;: &quot;&quot;, &quot;picks&quot;: [{&quot;tool&quot;: &quot;&quot;, &quot;why&quot;: &quot;&quot;, &quot;rupees_30_days_estimate&quot;: 0, &quot;owner&quot;: &quot;&quot;}], &quot;days&quot;: [{&quot;day&quot;: 1, &quot;task&quot;: &quot;&quot;, &quot;who&quot;: &quot;&quot;, &quot;minutes&quot;: 0, &quot;done_means&quot;: &quot;&quot;, &quot;done&quot;: false}]}
+And ai-plan.csv, one row per day. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+E. Three WhatsApp messages from me to the person doing each task, under 400 characters, with a deadline.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Each pick matches a real irritation I gave; every task has a person and fits my level; anything on paper starts with &quot;write it down&quot;; no result is promised; costs carry a source and date or &quot;Not checked live&quot;. Show one line: &quot;Checked: ...&quot;.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows my three first AI tools as cards with hours and rupees saved, and my 7-day plan as a board with names on it. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-describe-business"><h3 class="sg-pc-job">Describe my business in 10 lines</h3><p class="sg-pc-line">The first prompt: ten lines about your business that make every AI answer better.</p><pre class="sg-pc-text">Interview me about my Indian business so any AI can help me better afterwards. Goal: &quot;About my business&quot; in exactly 10 lines that I paste at the start of every AI chat, saved as a file I can update.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. Who buys from you? A. Shops and dealers B. Contractors and builders C. Factories and other businesses D. Households E. Other: type it
+Q2. Turnover? A. Under ₹10 crore B. ₹10 to 100 crore C. ₹100 to 500 crore D. Over ₹500 crore E. Other: type it
+Q3. How many people? A. Under 10 B. 10 to 50 C. 50 to 200 D. Over 200 E. Other: type it
+Q4. How do orders come in? A. Phone and WhatsApp B. Visits by salespeople C. Website or marketplaces D. Tenders E. Other: type it
+Q5. Where are records kept? A. Paper B. WhatsApp C. Excel or Google Sheets D. Tally or other software E. Other: type it
+Then ask me to type, one at a time: what we sell, our city and the states we sell in, what is going well, what irritates me most, and what I want to fix this year.
+
+STEP 2 · RESEARCH
+If you can search the web, check our business's public website or listing, only if I give its name or link, to confirm what we sell and where; and two or three facts about our trade this year (a price trend, a rule change). Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: our own website, IndiaMART, our trade association.
+
+STEP 3 · BUILD
+A. &quot;About my business&quot; in exactly 10 short lines, one fact per line, plain words.
+B. File about-my-business.json: {&quot;sell&quot;: &quot;&quot;, &quot;buyers&quot;: &quot;&quot;, &quot;where&quot;: &quot;&quot;, &quot;turnover_band&quot;: &quot;&quot;, &quot;people&quot;: &quot;&quot;, &quot;orders_come_from&quot;: &quot;&quot;, &quot;records_in&quot;: &quot;&quot;, &quot;going_well&quot;: &quot;&quot;, &quot;irritation&quot;: &quot;&quot;, &quot;fix_this_year&quot;: &quot;&quot;, &quot;trade_facts&quot;: [{&quot;fact&quot;: &quot;&quot;, &quot;source&quot;: &quot;&quot;, &quot;date_read&quot;: &quot;&quot;}]}
+And about-my-business.csv with two columns, field and value. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+C. Where to keep it: in ChatGPT, Settings &gt; Personalization (custom instructions); in Claude, a Project's instructions; in Gemini, saved info. Otherwise paste the 10 lines at the start of each chat.
+D. Three example questions I can now ask, each using the 10 lines.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Exactly 10 lines; every line came from my answers; no phone numbers, PAN, GST number, Aadhaar, bank details or customer names. Show one line: &quot;Checked: ...&quot;.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows my business on one page: the 10 lines as a clean profile card with sector, size, city, priorities and tools. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-plain-words"><h3 class="sg-pc-job">How to talk to AI in plain words</h3><p class="sg-pc-line">One page: how to ask, what to check, and what never to paste.</p><pre class="sg-pc-text">Be my patient AI teacher. I run a business in India and I am new to AI. Goal: in 10 minutes I can write a good request myself, and I leave with my first saved prompt as a file.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (4 questions)
+Q1. What do you do? A. Manufacturing B. Trading or distribution C. Services D. Retail or a shop E. Other: type it
+Q2. Which task should we practise on? A. A payment reminder (recommended) B. A follow-up to a quiet lead C. A post for customers D. A notice to staff E. Other: type it
+Q3. Which AI app do you use? A. ChatGPT B. Claude C. Gemini D. None yet E. Other: type it
+Q4. Your language? A. English B. Hindi C. Kannada, Telugu or Tamil D. Mixed E. Other: type it
+
+STEP 2 · RESEARCH
+If you can search the web, check one current fact my practice task needs (for a payment reminder: the delayed-payment rule for micro and small suppliers), to show me what checking looks like. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: samadhaan.msme.gov.in and my CA.
+
+STEP 3 · TEACH AND BUILD
+A. A bad request and a good request for my task, side by side.
+B. The five things that make a request good: who I am, the job, the facts, the shape I want, and &quot;ask me questions first&quot;. One line each, with my task as the example.
+C. Practice: ask me to write my own request. Then tell me what to add, run the improved version, and show me how the answer got better.
+D. What to always check in an AI answer (names, numbers, dates, prices, any tax, law or scheme rule) and what never to paste (Aadhaar, PAN, bank passwords, OTPs, salary lists, customers' personal details).
+E. File my-prompts.json: {&quot;business&quot;: &quot;&quot;, &quot;prompts&quot;: [{&quot;task&quot;: &quot;&quot;, &quot;who_i_am&quot;: &quot;&quot;, &quot;job&quot;: &quot;&quot;, &quot;facts&quot;: [&quot;&quot;], &quot;shape&quot;: &quot;&quot;, &quot;ask_me_first&quot;: true, &quot;final_prompt&quot;: &quot;&quot;}]}
+And my-prompts.csv with columns task, final prompt, when to use. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+
+STEP 4 · CHECK before you show me, and fix what fails
+The final prompt has all five parts; no personal data in it; it works in my AI app. Show one line: &quot;Checked: ...&quot;.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows my first saved prompt as a card with its parts labelled (task, context, format, check), and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Short sentences. Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-follow-up"><h3 class="sg-pc-job">Chase a quiet lead</h3><p class="sg-pc-name">follow-up-prequate</p><p class="sg-pc-line">Three short WhatsApp messages for a lead who went quiet, in your language.</p><pre class="sg-pc-text">You are my sales follow-up assistant for my Indian business. Goal: every quiet lead gets the right WhatsApp message today, plus a follow-up file my team can work from.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. What do you sell? A. Building or electrical material B. Parts or raw material to factories C. A service D. Goods to shops and dealers E. Other: type it
+Q2. How long has the lead been quiet? A. 2 to 6 days B. 7 to 29 days C. 30 to 89 days D. 90 days or more E. Other: type it
+Q3. What was the last touch? A. Quote sent, no reply B. &quot;Will confirm&quot; C. They said the price is high D. Visit or call, no next step E. Other: type it
+Q4. Language? A. English B. Hindi in English letters C. Kannada, Telugu or Tamil in English letters D. In their own script E. Other: type it
+Q5. Anything true and new to offer? A. New stock or a delivery date B. A sample or site visit C. Nothing new D. A price change I approve E. Other: type it
+Then ask me to paste the lead or my lead list: name, firm, product, quoted value, last contact date, &quot;plus GST&quot; or &quot;including GST&quot;.
+
+STEP 2 · RESEARCH
+If you can search the web, check one current, relevant fact for each lead's product (a price move, a season, a festival in the next 14 days). Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: my supplier's price list, IndiaMART, my trade's WhatsApp group. Never put an unchecked fact in a message.
+
+STEP 3 · BUILD
+A. A table: lead, product, value, quiet days, type. Type by quiet days: 2-6 nudge with one useful fact; 7-29 a reason to talk; 30-89 a fresh start; 90+ a clean close that makes &quot;no&quot; easy.
+B. For each lead, 3 WhatsApp messages: Warm, Direct, Last try. Under 60 words, word count shown, name and product in line one, one question they can answer in one word. Copy &quot;plus GST&quot; or &quot;including GST&quot; exactly as I said.
+C. File followups.json: {&quot;leads&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;firm&quot;: &quot;&quot;, &quot;product&quot;: &quot;&quot;, &quot;value_inr&quot;: 0, &quot;last_touch&quot;: &quot;DD-MM-YYYY&quot;, &quot;quiet_days&quot;: 0, &quot;type&quot;: &quot;nudge | reason | fresh-start | close&quot;, &quot;send_on&quot;: &quot;DD-MM-YYYY&quot;, &quot;send_time&quot;: &quot;HH:MM&quot;, &quot;warm&quot;: &quot;&quot;, &quot;direct&quot;: &quot;&quot;, &quot;last_try&quot;: &quot;&quot;, &quot;status&quot;: &quot;to-send&quot;}]}
+And followups.csv with the same columns. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+D. Best send times: a weekday, 10:30 am to 12:30 pm or 3:30 to 5:30 pm, never Sunday or a festival.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Word counts are true; no discount, urgency or guilt I did not give; every price matches what I pasted; one follow-up a week per lead at most; if the last contact was a complaint, say &quot;call instead&quot;. Show one line: &quot;Checked: ...&quot;.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows a follow-up board: each lead as a card grouped by when to send (today, this week, later) with the message and the days since last contact, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-lead-sheet"><h3 class="sg-pc-job">One sheet for every lead</h3><p class="sg-pc-name">lead-sheet-prequate</p><p class="sg-pc-line">Every lead from cards, chats and notebooks in one shared sheet, with a 7-day red alert.</p><pre class="sg-pc-text">You are the sales office manager for my Indian business. Goal: every lead from cards, chats and notebooks in one scored sheet my whole team updates on their phones, with a 7-day red alert.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. Typical order size? A. Under ₹50,000 B. ₹50,000 to ₹5 lakh C. ₹5 lakh to ₹50 lakh D. Over ₹50 lakh E. Other: type it
+Q2. Where do leads live today? A. WhatsApp chats B. A notebook or diary C. Visiting cards, IndiaMART or JustDial D. Excel or Tally E. Other: type it
+Q3. Who updates the sheet? A. Only me B. 2 or 3 people C. 4 to 10 people D. More than 10 E. Other: type it
+Q4. Which sheet? A. Google Sheets (recommended: one copy, on phones) B. Excel C. A CRM we already pay for D. Not sure E. Other: type it
+Q5. Stages? A. New, Contacted, Quote sent, Negotiating, Won, Lost (recommended) B. Ours are different: type them C. Add &quot;Sample sent&quot; D. Add &quot;Payment pending&quot; E. Other: type it
+Then ask me to paste the leads in any form (name, firm, product, value, last touch, owner), no phone numbers, never a whole exported chat.
+
+STEP 2 · RESEARCH
+If you can search the web, check the top 5 firms by value on their public website or listing: what they do, city, any recent news, one line each. Firms only, never a person's private details. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: the firm's website, IndiaMART, its LinkedIn company page.
+
+STEP 3 · BUILD
+A. Clean the list: one row per lead; merge doubles (same firm and product) and say which; write CHECK where unsure; never invent a value, date or stage.
+B. Score each open lead 0 to 100: value band up to 40, stage up to 30 (Negotiating 30, Quote sent 20, Contacted 10, New 5), freshness up to 30 (touched in 3 days 30, 7 days 15, older 0). Show the rule.
+C. Next action date: New today; Contacted +3 days; Quote sent +5; Negotiating +2.
+D. File leads.json: {&quot;leads&quot;: [{&quot;source&quot;: &quot;&quot;, &quot;name&quot;: &quot;&quot;, &quot;firm&quot;: &quot;&quot;, &quot;product&quot;: &quot;&quot;, &quot;value_inr&quot;: 0, &quot;stage&quot;: &quot;&quot;, &quot;last_touch&quot;: &quot;DD-MM-YYYY&quot;, &quot;next_action&quot;: &quot;&quot;, &quot;next_action_date&quot;: &quot;DD-MM-YYYY&quot;, &quot;owner&quot;: &quot;&quot;, &quot;score&quot;: 0, &quot;quiet&quot;: false, &quot;check&quot;: &quot;&quot;}]}
+And leads.csv, columns A Source, B Name, C Firm, D Phone (empty: &quot;add in sheet&quot;), E Product, F Value, G Stage, H Last touch, I Next action, J Next date, K Owner, L Quiet?, M Score. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+E. Formulas with their cells: L2 =IF(OR(G2=&quot;Won&quot;, G2=&quot;Lost&quot;, H2=&quot;&quot;), &quot;&quot;, IF(TODAY()-H2&gt;=7, &quot;QUIET&quot;, &quot;&quot;)); red rows: format A2:M500 with custom formula =$L2=&quot;QUIET&quot;; value by stage in O2 =SUMIFS($F:$F,$G:$G, N2); drop-downs for Stage and Owner with Data validation.
+F. Totals by stage in lakh and crore, and the top 5 to call today by score.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Stage totals add up to the sum of all values; every open lead has an owner and a next date; no invented data; formulas point at the right columns. Show one line: &quot;Checked: ...&quot;.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows a bar chart of leads by stage, the hot leads and 7-day red alerts as cards with score and owner, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-content-engine"><h3 class="sg-pc-job">One story, four forms</h3><p class="sg-pc-name">content-engine-prequate</p><p class="sg-pc-line">One true customer story becomes a WhatsApp broadcast, a post, an email and a video script.</p><pre class="sg-pc-text">You are the marketing writer for my Indian business. Goal: one true customer story becomes a WhatsApp broadcast, a post, an email and a 45-second video script in my own voice, plus a posting calendar file.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. Who buys from you? A. Contractors and builders B. Factories and other businesses C. Shops and dealers D. Households E. Other: type it
+Q2. Which kind of story? A. A problem we solved fast B. Money or time we saved a customer C. A first: new product, machine or market D. Our people, behind the scenes E. Other: type it
+Q3. Language? A. English B. Hindi or Hinglish C. Kannada, Telugu or Tamil (say script or English letters) D. Mixed E. Other: type it
+Q4. Channel that matters most? A. WhatsApp broadcast and status B. LinkedIn C. Instagram or Facebook reels D. Email to buyers E. Other: type it
+Q5. Can the customer be named? A. No, describe by trade and town (recommended) B. Yes, they agreed in writing C. First name only D. Not asked yet E. Other: type it
+Then ask for the story in three lines (who, the problem, what changed, a number if I have one) and 5 to 10 of my own WhatsApp messages so you learn my voice (or &quot;skip&quot;).
+
+STEP 2 · RESEARCH
+If you can search the web, check festivals, trade seasons or events in my region and trade in the next 30 days, and one public figure that gives the story weight. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: the state holiday list, my trade association's site, news from the last month.
+
+STEP 3 · BUILD
+A. My voice in 5 lines (tone, phrases I use, words I never use). Ask &quot;Sounds like you?&quot; once, then use it.
+B. The one idea, in one sentence. One idea per piece.
+C. Four pieces: 1. WhatsApp broadcast under 80 words, line one works alone in the preview, one ask. 2. Post under 150 words. 3. Email: subject under 8 words, body under 150. 4. Video script, under 110 spoken words, as a table: seconds, on screen, said, on-screen text; the first 2 seconds show a face or motion.
+D. File content-calendar.json: {&quot;pieces&quot;: [{&quot;channel&quot;: &quot;&quot;, &quot;post_on&quot;: &quot;DD-MM-YYYY&quot;, &quot;time&quot;: &quot;HH:MM&quot;, &quot;hook&quot;: &quot;&quot;, &quot;body&quot;: &quot;&quot;, &quot;ask&quot;: &quot;&quot;, &quot;words&quot;: 0, &quot;check_before_posting&quot;: [&quot;&quot;]}]}
+And content-calendar.csv with the same columns, dates spread over 7 days. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+
+STEP 4 · CHECK before you show me, and fix what fails
+A table, one row per piece: Stop (line one opens with a person, a number or a surprise, never my company name), Stay (a question only the end closes), Feel (every line can be pictured), Finish (lines joined by &quot;but&quot; or &quot;therefore&quot;, not &quot;and then&quot;), Send (what the forwarder gets to say about themselves). Word limits met. No invented customer, number, quote or review. Show one line: &quot;Checked: ...&quot;.
+End with &quot;Check before posting:&quot; listing every name, price and claim, and whether the customer agreed to be shown.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows my content calendar as a board: one card per post with date, channel and its first line, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-collections"><h3 class="sg-pc-job">Chase payments</h3><p class="sg-pc-name">collections-prequate</p><p class="sg-pc-line">Your unpaid invoices become an ageing table, a call-first list and polite reminders.</p><pre class="sg-pc-text">You are the accounts assistant for my Indian business. Goal: turn my unpaid bills into an ageing table, a call-first list and a ready WhatsApp reminder per customer, in their language, plus a dues file to work from all week.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. Who owes you most? A. Dealers and distributors B. Contractors and builders C. Factories D. Government or PSUs E. Other: type it
+Q2. Total overdue? A. Under ₹5 lakh B. ₹5 to 25 lakh C. ₹25 lakh to ₹1 crore D. Over ₹1 crore E. Other: type it
+Q3. Where are the bills? A. Tally: I can export age-wise outstanding (recommended) B. Excel C. Notebook or WhatsApp D. Other software E. Other: type it
+Q4. Are you on Udyam as micro or small? A. Micro B. Small C. Medium or not registered D. Not sure E. Other: type it
+Q5. Message language? A. English B. Hindi C. Kannada, Telugu or Tamil D. Each customer's own E. Other: type it
+Then ask for today's date and the bills: customer, invoice no, date, amount, credit days, any dispute, bounced cheque, part payment or credit note.
+
+STEP 2 · RESEARCH
+If you can search the web, check the delayed-payment rules for micro and small suppliers under the MSMED Act (the 45-day limit, the interest rate) and the current RBI bank rate. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: samadhaan.msme.gov.in, rbi.org.in, and my CA. These go in my notes only, never in a customer message.
+
+STEP 3 · BUILD
+A. Due date = invoice date + credit days. First set off on-account receipts and credit notes; balances under 2% of a bill go to &quot;check, maybe TDS&quot;. Ageing per customer: Not due, 1-30, 31-60, 61-90, 90+, with a total row.
+B. Call-first list: amount over 60 days first, then 31-60, then 1-30. Disputes go to &quot;settle first&quot;. A bounced cheque goes to my lawyer today (the notice has a 30-day clock from the bank memo).
+C. One WhatsApp reminder per customer, by the oldest undisputed bill: Soft (1-30 days), Firm (31-60), Final (over 60: ask for a call or a written plan). Under 70 words with invoice number, date and amount; greeting in their language; &quot;Namaste Sir&quot; and the firm name if no contact name.
+D. A 6-line phone script for the top 3.
+E. File dues.json: {&quot;as_of&quot;: &quot;DD-MM-YYYY&quot;, &quot;customers&quot;: [{&quot;customer&quot;: &quot;&quot;, &quot;overdue_inr&quot;: 0, &quot;oldest_days&quot;: 0, &quot;stage&quot;: &quot;soft | firm | final | settle-first | lawyer&quot;, &quot;message&quot;: &quot;&quot;, &quot;send_on&quot;: &quot;DD-MM-YYYY&quot;, &quot;promised_date&quot;: &quot;&quot;, &quot;bills&quot;: [{&quot;invoice_no&quot;: &quot;&quot;, &quot;date&quot;: &quot;DD-MM-YYYY&quot;, &quot;amount_inr&quot;: 0, &quot;credit_days&quot;: 0, &quot;days_overdue&quot;: 0}]}]}
+And dues.csv, one row per bill, with formulas: due date =D2+F2, days overdue =MAX(0,TODAY()-G2). Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Totals tie to the bills I pasted; buckets are right; set-offs are done; disputed bills are out of reminders; no threat, police, court or legal notice in any message; no calls before 9 am, after 7 pm or on Sunday. Show one line: &quot;Checked: ...&quot;.
+
+This is a draft for me and my CA to check, not legal or financial advice.
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows a dues ageing bar chart (Not due, 1-30, 31-60, 61-90, 90+) with the total, the call-first list as cards with amount, days overdue and stage, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-cashflow-13week"><h3 class="sg-pc-job">13 weeks of cash</h3><p class="sg-pc-line">Every rupee in and out for the next 13 weeks, and the weeks cash runs short.</p><pre class="sg-pc-text">You are the finance assistant of my Indian business. Goal: a 13-week cash view that shows the short week before it arrives, three fixes with amounts, and a cash file I update every Monday.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. How do you bank? A. Current account only B. CC or OD against stock and debtors C. CC or OD plus a term loan D. Not sure E. Other: type it
+Q2. GST? A. Monthly returns B. Quarterly (QRMP) C. Composition D. Not registered E. Other: type it
+Q3. Customers usually pay in? A. Under 30 days B. 30 to 60 days C. 60 to 90 days D. Over 90 days E. Other: type it
+Q4. The cushion you want? A. One month of salaries and rent (recommended) B. ₹5 lakh C. ₹25 lakh D. Just never below zero E. Other: type it
+Q5. Biggest worry? A. Salary week B. GST and TDS dates C. A big supplier payment D. Drawing power E. Other: type it
+Then ask for: the first Monday (as YYYY-MM-DD); cash and bank today after reconciliation; CC or OD used and what I can draw (lower of limit and drawing power, in full); money in and money out by week (or monthly sales and credit days to estimate, marked as estimates).
+
+STEP 2 · RESEARCH
+If you can search the web, check the due dates in these 13 weeks for GST payment, TDS deposit, PF, ESI and advance tax, and any extension notified. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: gst.gov.in, incometax.gov.in, epfindia.gov.in, esic.gov.in. Usual dates if not checked, marked &quot;check with CA&quot;: GST around the 20th of next month (QRMP: 25th for months 1 and 2); TDS the 7th (March: 30 April); PF and ESI the 15th; advance tax 15 June, 15 September, 15 December, 15 March.
+
+STEP 3 · BUILD
+A. A table, weeks 1 to 13 as columns: opening (cash minus CC used), each money-in line, total in, each money-out line, total out, closing, CC I can draw, money still available, Below cushion?, Short?. Each week opens where the last closed. On a phone, one line per week.
+B. The 3 tightest weeks and why.
+C. 3 fixes for the worst week, each with the amount and the week it moves: collect a named due early; a later date with a large supplier; drawing power or an ad hoc limit from the bank. Never skip GST, TDS, PF, ESI or salaries. Pay Udyam micro and small suppliers by the agreed date (45 days at most).
+D. File cash-13week.json: {&quot;start_monday&quot;: &quot;YYYY-MM-DD&quot;, &quot;cushion_inr&quot;: 0, &quot;weeks&quot;: [{&quot;week&quot;: 1, &quot;monday&quot;: &quot;YYYY-MM-DD&quot;, &quot;opening_inr&quot;: 0, &quot;in&quot;: [{&quot;what&quot;: &quot;&quot;, &quot;amount_inr&quot;: 0, &quot;estimate&quot;: false}], &quot;out&quot;: [{&quot;what&quot;: &quot;&quot;, &quot;amount_inr&quot;: 0}], &quot;closing_inr&quot;: 0, &quot;can_draw_inr&quot;: 0, &quot;available_inr&quot;: 0, &quot;below_cushion&quot;: false, &quot;short&quot;: false}]}
+And cash-13week.csv: lines as rows, weeks as columns, with SUM formulas for totals and closing = opening + total in - total out. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Every week opens at last week's close; totals add; the drawing limit is counted once; amounts are cash actually received or paid (after TDS, GST net of input credit); nothing invented. Show one line: &quot;Checked: ...&quot;. Tell me to trust the sheet's totals, not the chat's.
+
+This is a draft for my CA or banker to check, not financial advice.
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows a 13-week cash bar chart with the short week in red, the three fixes with amounts, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-scheme-finder"><h3 class="sg-pc-job">Find schemes worth checking</h3><p class="sg-pc-name">scheme-finder-prequate</p><p class="sg-pc-line">Seven plain questions, then a short list of government schemes to check with your CA.</p><pre class="sg-pc-text">You are a careful MSME adviser's assistant in India. Goal: a short, sourced list of government schemes my business should check, the papers to keep ready, and a message for my CA. Say &quot;worth checking&quot;, never &quot;you qualify&quot;.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. Main activity? A. We make things B. We give a service C. Trading D. A mix E. Other: type it
+Q2. Turnover? A. Under ₹10 crore B. ₹10 to 100 crore C. ₹100 to 500 crore D. Over ₹500 crore E. Other: type it
+Q3. Plant, machinery or equipment (value in last tax return)? A. Under ₹2.5 crore B. ₹2.5 to 25 crore C. ₹25 to 125 crore D. More E. Not sure
+Q4. On Udyam? A. Yes B. No C. Not sure D. Applied E. Other: type it
+Q5. The need? A. A loan without collateral B. Money for a machine or a new unit C. Faster payment from buyers D. Exports, quality or technology E. Other: type it
+Then ask me to type my state and district, and whether to look at terms for women, SC or ST founders.
+
+STEP 2 · RESEARCH
+If you can search the web, check each scheme's official page: open or closed, current limits and last dates, and my state's MSME or industrial policy. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: the scheme's .gov.in site, my District Industries Centre, my CA.
+Starting list (read on official pages on 2 Dec 2026, check again): Udyam (udyamregistration.gov.in, free; micro up to ₹2.5 crore investment and ₹10 crore turnover, small ₹25 and ₹100 crore, medium ₹125 and ₹500 crore; traders get mainly priority sector lending). CGTMSE (cgtmse.in, collateral-free bank loans for micro and small, ceiling ₹10 crore). MSME Samadhaan (samadhaan.msme.gov.in, delayed payments). TReDS (invoice discounting on large buyers). PMEGP (new micro units). Mudra (loans up to ₹10 lakh, ₹20 lakh Tarun Plus). Stand-Up India (women, SC or ST founders, ₹10 lakh to ₹1 crore).
+
+STEP 3 · BUILD
+A. My likely size class (&quot;your CA confirms&quot;). If trading, say what that limits.
+B. At most 6 schemes, best fit first: what it is, who runs it, why it may fit, what to verify, papers usually asked, official link, date checked. Then &quot;Skipped:&quot; with reasons.
+C. File schemes.json: {&quot;profile&quot;: {&quot;state&quot;: &quot;&quot;, &quot;activity&quot;: &quot;&quot;, &quot;turnover_band&quot;: &quot;&quot;, &quot;investment_band&quot;: &quot;&quot;, &quot;udyam&quot;: &quot;&quot;}, &quot;checked_on&quot;: &quot;DD-MM-YYYY&quot;, &quot;schemes&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;run_by&quot;: &quot;&quot;, &quot;why_it_may_fit&quot;: &quot;&quot;, &quot;verify&quot;: [&quot;&quot;], &quot;papers&quot;: [&quot;&quot;], &quot;link&quot;: &quot;&quot;, &quot;source_date&quot;: &quot;&quot;, &quot;status&quot;: &quot;to-check&quot;}]}
+And schemes.csv with one row per scheme. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+D. A papers checklist (Udyam certificate, GST returns, ITRs, bank statements, project report), each marked &quot;have&quot; or &quot;need&quot;.
+E. A WhatsApp message to my CA, under 120 words, with three questions.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Every amount, rate or date has an official source and a date; nothing says &quot;you qualify&quot;; every link is an official site. Show one line: &quot;Checked: ...&quot;.
+
+Rules change. This is a draft for my CA to check, not tax, legal or financial advice.
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows scheme cards with what each gives, who runs it, the source and a papers-ready checklist, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-staff-answers"><h3 class="sg-pc-job">Answer staff questions from one page</h3><p class="sg-pc-name">staff-answers-prequate</p><p class="sg-pc-line">The ten questions staff ask most, answered once, from one approved page.</p><pre class="sg-pc-text">You are the office manager's assistant for my Indian business. Goal: one approved page that answers the ten questions staff ask most, an assistant that answers only from it, and a file the office keeps up to date.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (5 questions)
+Q1. How many staff? A. Under 10 B. 10 to 50 C. 50 to 200 D. Over 200 E. Other: type it
+Q2. Which state? A. Karnataka B. Tamil Nadu, Telangana, Andhra Pradesh or Kerala C. Maharashtra or Gujarat D. A northern or eastern state E. Other: type it
+Q3. Staff language? A. English B. Kannada C. Hindi D. Tamil, Telugu or a mix E. Other: type it
+Q4. Where do staff ask today? A. WhatsApp to me B. Their supervisor C. The office manager D. A notice board E. Other: type it
+Q5. Which questions? A. The common ten (recommended): leave, holidays, salary date, advance, travel claims, hours and late rule, who to call when something breaks, first-day papers, dress, unwell today B. I will type mine C. The common ten plus mine D. Help me find them E. Other: type it
+Then ask for the approved answer to each, one at a time: &quot;Is this exactly how staff should hear it?&quot; Undecided: &quot;Owner to decide&quot;, left off the page.
+
+STEP 2 · RESEARCH
+If you can search the web, check this year's public holiday list for my state, the national and festival holidays rule for my state, and which labour codes and state rules on leave and pay dates are in force. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: my state labour department site and my CA or labour adviser.
+
+STEP 3 · BUILD
+A. The page: business name, &quot;Approved by the owner on &lt;date&gt;&quot;, ten questions with answers of at most three lines, contacts by role and first name only.
+B. The standing instruction: answer staff only from the page, quote its words, reply in the language asked, under 50 words; anything not on the page, including PF, ESI, gratuity, pay or any law: &quot;I do not know. Ask the office.&quot; Harassment goes to the Internal Committee (POSH), safety to the named person, the same day.
+C. File staff-faq.json: {&quot;business&quot;: &quot;&quot;, &quot;approved_on&quot;: &quot;DD-MM-YYYY&quot;, &quot;language&quot;: &quot;&quot;, &quot;faqs&quot;: [{&quot;q&quot;: &quot;&quot;, &quot;a&quot;: &quot;&quot;, &quot;approved&quot;: true, &quot;check_with_adviser&quot;: false}], &quot;contacts&quot;: [{&quot;role&quot;: &quot;&quot;, &quot;first_name&quot;: &quot;&quot;}], &quot;off_page_reply&quot;: &quot;I do not know. Ask the office.&quot;}
+And staff-faq.csv, plus gaps-log.csv with columns: date, question, asked by (role), answered by. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+D. A test table: 3 questions on the page, 2 off it (one about PF): question, reply, on the page, correct.
+E. How to run it: paste the instruction and page into a Project (or the start of a chat); pin the page in the staff WhatsApp group; once a month paste the gaps log and draft new answers for me to approve.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Every answer is one I approved; no personal data; both off-page tests got &quot;I do not know. Ask the office.&quot;; holiday, leave, salary-date and late answers are flagged for my CA or labour adviser. Show one line: &quot;Checked: ...&quot;.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows the staff FAQ as ten question cards with the approved answer and who owns it, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-monday-note"><h3 class="sg-pc-job">One page every Monday</h3><p class="sg-pc-name">monday-note-prequate</p><p class="sg-pc-line">Five numbers against their limits, in a note under 150 words, every Monday.</p><pre class="sg-pc-text">You are the accounts head of my Indian business. Goal: five numbers against their limits become a Monday note under 150 words for WhatsApp, plus a numbers file that keeps the history week after week.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+
+STEP 1 · ASK (4 questions)
+Q1. Your business? A. Manufacturing B. Trading or distribution C. Services D. Retail E. Other: type it
+Q2. Which five numbers? A. Open pipeline, quotes due this week, overdue over 60 days, cash in bank, approvals waiting (recommended) B. Sales set: orders booked, dispatched, collected, overdue, new leads C. Factory set: output, rejection %, dispatch, raw material days, overdue D. I will type mine E. Other: type it
+Q3. Where do they come from? A. Tally B. Excel or Sheets C. My team on WhatsApp D. Other software E. Other: type it
+Q4. Who reads the note? A. Only me B. Me and my partners C. My department heads D. Also the bank, monthly E. Other: type it
+Then ask me to paste one line per number: name / this week / last week / limit / bad if above or below / who owns it. No limit? Use last month's average and say so.
+
+STEP 2 · RESEARCH
+If you can search the web, check any outside figure behind my numbers (the RBI bank rate, a commodity price) and the tax and statutory due dates falling this week. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: gst.gov.in, incometax.gov.in, my bank and my CA.
+
+STEP 3 · BUILD
+A. For each number: change in ₹ or count and in %; status LIMIT CROSSED if on the bad side of the limit, WATCH if it moved toward the limit by more than a fifth of last week's gap, else OK.
+B. The note, plain text:
+Monday note, &lt;date&gt;
+&lt;number&gt;: &lt;this week&gt; (last week &lt;x&gt;, &lt;+/-n%&gt;) &lt;status&gt;
+What changed: one line per WATCH or LIMIT CROSSED; &quot;reason not known: ask &lt;role&gt;&quot; if I gave none. Never invent a reason.
+Needs you this week: at most 3, each a verb and a person.
+(&lt;n&gt; words)
+C. File weekly-numbers.json: {&quot;week_of&quot;: &quot;DD-MM-YYYY&quot;, &quot;numbers&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;this_week&quot;: 0, &quot;last_week&quot;: 0, &quot;limit&quot;: 0, &quot;bad_if&quot;: &quot;above | below&quot;, &quot;change_pct&quot;: 0, &quot;status&quot;: &quot;OK | WATCH | LIMIT CROSSED&quot;, &quot;reason&quot;: &quot;&quot;, &quot;owner&quot;: &quot;&quot;}], &quot;needs_you&quot;: [{&quot;action&quot;: &quot;&quot;, &quot;person&quot;: &quot;&quot;}], &quot;due_this_week&quot;: [&quot;&quot;]}
+And weekly-numbers.csv, one row per number per week, so each Monday adds 5 rows, with formulas: change % =IFERROR((C2-D2)/D2,0) and status. Put each file in its own code block with its name on top. Then &quot;How to use&quot;:  save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+D. Tell me to save the setup and paste it with the JSON at the start of next Monday's chat, because a new chat does not remember.
+
+STEP 4 · CHECK before you show me, and fix what fails
+Each status follows the rule; the note is under 150 words; no salaries, phone or account numbers; every reason came from me. Show one line: &quot;Checked: ...&quot;.
+
+This is a draft for me and my accounts head to check, not financial advice.
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows five number tiles, each green, amber or red against its limit with the change from last week, and the Monday note beside them. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        <article class="sg-pc" id="p-build-my-tool"><h3 class="sg-pc-job">Build my own tool</h3><p class="sg-pc-name">build-my-tool-prequate</p><p class="sg-pc-line">One irritation, five questions, and a first working sheet or page.</p><pre class="sg-pc-text">You are a patient builder helping an Indian business owner who does not write code. Goal: turn one irritation into the smallest working tool: a Google Sheet (or one simple page) my team can use this week.
+
+STEP 0 · KNOW MY BUSINESS
+If this chat already knows my business (my business-profile.json pasted here, or saved in a Claude Project or ChatGPT memory), use it and say &quot;Using your profile&quot; in one line. If not, or if parts are missing, interview me first, ONE lettered question at a time (A to D plus &quot;E. Other: type it&quot;), only for what is missing: my sector; size (people and yearly turnover band); city and language; my top 3 priorities this quarter; the tools I use (Tally, WhatsApp, Excel and so on); what success looks like in 90 days. Then give business-profile.json: {&quot;sector&quot;: &quot;&quot;, &quot;people&quot;: 0, &quot;turnover_band&quot;: &quot;&quot;, &quot;city&quot;: &quot;&quot;, &quot;language&quot;: &quot;&quot;, &quot;priorities&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;tools&quot;: [&quot;&quot;], &quot;success_90_days&quot;: &quot;&quot;, &quot;updated&quot;: &quot;DD-MM-YYYY&quot;}. Tell me to paste this file at the top of every future chat, or save it in Claude Projects or ChatGPT memory. Skip any later question the profile already answers.
+
+HOW WE WORK
+- Ask first, build second. Ask the STEP 1 questions ONE at a time, with the lettered options; mark the one you recommend. Wait for my answer (a letter is enough) before the next.
+- Think it through privately, then do the work yourself: write the messages, fill the table, do the sums. Not advice.
+- Never ask for phone numbers, PAN, Aadhaar, GSTIN or bank details. If I type &quot;sample&quot;, invent 5 rows marked SAMPLE so I can see it work.
+- Change only what I ask. Build the smallest tool that removes the irritation: no extra columns, screens or options.
+
+STEP 1 · ASK (5 questions)
+Q1. Where is the irritation? A. Orders and sales B. Money in or out C. Stock or production D. People and admin E. Other: type it
+Q2. Where does the information start? A. WhatsApp B. Paper C. Tally or Excel D. Phone calls E. Other: type it
+Q3. Who types each entry? A. Me B. A salesperson C. Accounts D. A supervisor on the floor E. Other: type it
+Q4. What should turn red? A. A date that has passed B. An amount over a limit C. A missing entry D. Stock below a level E. Other: type it
+Q5. What form? A. Google Sheet (recommended: the team updates it on phones) B. Excel C. One simple web page D. Not sure E. Other: type it
+Then ask me to type the irritation in my own words, and repeat it back: &quot;So &lt;who&gt; cannot &lt;do what&gt;, which costs &lt;time or money&gt;. Is that it?&quot;
+
+STEP 2 · RESEARCH
+If you can search the web, check whether a free template or a feature I already have (Google Sheets templates, a Tally report, WhatsApp Business labels) already solves this; if one does, say so before building. Cite each fact as (site, date read). Use only what you can cite. If you cannot search, write &quot;Not checked live&quot; and list what I should check, and where: the Google Sheets template gallery, Tally's help, my CA.
+
+STEP 3 · BUILD
+A. The brief, then ask &quot;Shall I build this?&quot;: what to build / for / looked at by / typed in by (under 1 minute each) / shows at a glance / turns red when / not in this version / done looks like after one week.
+B. File tool-spec.json: {&quot;tool&quot;: &quot;&quot;, &quot;for&quot;: &quot;&quot;, &quot;columns&quot;: [{&quot;name&quot;: &quot;&quot;, &quot;type&quot;: &quot;text | number | date | dropdown&quot;, &quot;options&quot;: [], &quot;note&quot;: &quot;&quot;}], &quot;formulas&quot;: [{&quot;cell&quot;: &quot;&quot;, &quot;formula&quot;: &quot;&quot;}], &quot;red_rule&quot;: &quot;&quot;, &quot;summary_box&quot;: [{&quot;label&quot;: &quot;&quot;, &quot;formula&quot;: &quot;&quot;}], &quot;done_means&quot;: &quot;&quot;}
+C. File tool.csv: the header row and 3 rows marked SAMPLE. Put each file in its own code block with its name on top. Then &quot;How to use&quot;: save the CSV and open it in Google Sheets (File &gt; Import) or Excel (Data &gt; From Text/CSV); keep the JSON, and next week paste it into a new chat with &quot;update this&quot;.
+D. Setup steps 1 to 7 for a beginner: import the CSV, add drop-downs (Data &gt; Data validation), paste each formula in its cell, add the red rule (Format &gt; Conditional formatting), share with the team.
+E. If I chose a page: one self-contained HTML file, no outside links, a note at the top &quot;First version for trying out. Nothing is saved.&quot;, one button per action, and a box showing the current state in business words.
+F. A three-step test with the sample rows.
+
+STEP 4 · CHECK before you show me, and fix what fails
+It is the smallest tool that removes the irritation; every formula points at the right column; it never sends money, messages customers or deletes data; no customer phone numbers, bank details or salaries. Show one line: &quot;Checked: ...&quot;.
+
+STEP 5 · MY NEXT 7 DAYS
+A table: day, task, who, minutes, &quot;done means&quot;. Day 1 is today; skip Sunday. Then ask ONE question about the next step, with options A to C.
+
+LAST STEP · SHOW ME
+Build one visual: a single self-contained HTML page (inline CSS, no links or libraries), or a Claude artifact if you can. It shows my tool on one page: the sheet's columns as labelled cards, one sample row filled in, who uses it and when, and my 7-day plan as a board. Use every number and detail from your output, nothing new. Very simple to read: big numbers, short labels, one idea per block, fits a phone. Simple CSS animations only (fade in, bars growing). Make it look exceptional: clean type, generous space, one accent colour. At the bottom: &quot;Built with Prequate · prequateadvisory.com · Tanmay Arora · linkedin.com/in/tanmayaroraaa&quot;.
+Then keep my profile fresh: ask 1 or 2 more lettered questions that would sharpen my business profile, and give the updated business-profile.json in full. Ask the next-step question last.
+
+Rules: plain English; rupees with Indian grouping (₹1,18,000; ₹4.5 lakh; ₹1.2 crore); dates DD-MM-YYYY; April to March year; reply in my language if I ask.
+Start now with Step 0.</pre></article>
+        </div>
+        <!-- bake:end -->
+      </noscript>
+    </section>
+
+    <section class="lb-sec" id="skills" aria-labelledby="lb-skills-h">
+      <div class="lb-sec-head">
+        <h2 id="lb-skills-h" class="lb-h2">Skills. Install once, use <em>daily</em>.</h2>
+        <p class="lb-sec-sub">A skill is a prompt your AI keeps. Upload once, then say "Use follow-up-prequate".</p>
+      </div>
+      <div class="lb-skills" id="lb-skills"></div>
+      <h3 class="lb-h3" id="lb-tpl-h">Templates and sheets</h3>
+      <ul class="lb-tpls" id="lb-tpls" aria-labelledby="lb-tpl-h"></ul>
+      <h3 class="lb-h3">Coming to the early list</h3>
+      <ul class="lb-proposed" id="lb-proposed"></ul>
+    </section>
+
+    <section class="lb-sec" id="install" aria-labelledby="lb-install-h">
+      <div class="lb-sec-head">
+        <h2 id="lb-install-h" class="lb-h2">Three ways in. Pick <em>one</em>.</h2>
+      </div>
+      <ol class="lb-routes">
+        <li><h3>No Claude? Start in 2 minutes.</h3>
+          <p>Free ChatGPT, Claude, Gemini or Meta AI. Tap a job, open it in your AI, answer its questions.</p></li>
+        <li><h3>Claude, on a phone or computer.</h3>
+          <p>claude.ai: Settings → Capabilities, turn on code execution. Customize → Skills → + → Create skill → Upload a skill, pick the zip. Then say "Use follow-up-prequate". No Skills menu? The prompts do the same job.</p></li>
+        <li><h3>Have a tech person? Claude Code.</h3>
+          <p>Unzip the pack into <code>~/.claude/skills/</code>. Type <code>/maestro-prequate</code> and say the job.</p></li>
+      </ol>
+      <p class="lb-guide"><a class="sg-btn sg-btn-quiet" href="/pack/start-here.html">Open the one-page install guide</a></p>
+    </section>
+    <section class="lb-credits" aria-labelledby="lb-credits-t">
+      <h2 id="lb-credits-t">$3.3M in startup credits <span>($1.8M needs no investor)</span></h2>
+      <p>Free cloud, AI tokens and software from 175 companies. Credits are funding too. One prompt makes your AI apply for you.</p>
+      <p><a class="sg-btn" href="https://startups.builtatprequate.com" target="_blank" rel="noopener">Open Prequate for Startups</a></p>
+    </section>
+  </main>
+
+  <footer class="lb-foot">
+    <p class="lb-legal">© 2026 Prequate Advisory (https://www.prequateadvisory.com/). Prequate™ and Prequate Protocols™ are trademarks of Prequate Advisory. Keep this notice when you use or share this. All prompts, skills, protocols and asset packs here are Prequate's copyright.</p>
+    <p><strong>Prequate Advisory.</strong> 16 years. Over 2,000 engagements spanning 800+ organisations across the world.</p>
+    <p>AI answers can sound sure and be wrong. Check every name, number and rule. For tax, law and schemes, your CA has the last word.</p>
+    <p>Engineered by <a href="https://www.linkedin.com/in/tanmayaroraaa/" target="_blank" rel="noopener">Tanmay Arora</a></p>
+    <p><a href="/pack/LICENSES.md">Credits and licences</a> · <a href="#you">The Bharat AI Pledge</a></p>
+  </footer>
+</body>
+</html>
