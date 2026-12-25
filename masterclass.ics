@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Prequate Advisory//GAVS 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:is-ai-27dec2026@builtatprequate.com
+DTSTAMP:20261225T120000Z
+DTSTART:20261227T053000Z
+DTEND:20261227T063000Z
+SUMMARY:Supercharge your business with AI
+LOCATION:Arena 3\, Bangalore Palace\, Bengaluru
+DESCRIPTION:Prequate at GAVS 2026. On the day\, open https://ai.builtatprequate.com on your phone.
+URL:https://ai.builtatprequate.com
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:Supercharge your business with AI starts in one hour
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,16 @@
+/* owner: B
+   Shared base for every page: fonts, surface colours, browser surfaces (selection, caret, scrollbars, focus),
+   and plain controls. Class prefix for this owner: dk- (plan 7.5). Colours, durations, eases and fonts come from tokens.css only. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: var(--f-sans); font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-size: var(--fs-body); line-height: 1.4; caret-color: var(--accent); }
+em { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+.num, [data-num] { font-variant-numeric: tabular-nums; }
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: from-font; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+::selection { background: var(--accent); color: var(--bg); }
+html { scrollbar-color: var(--fg-2) transparent; scrollbar-width: thin; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }

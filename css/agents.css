@@ -1,0 +1,86 @@
+/* One terminal becomes a team of agents. Pairs with js/agents.js (GAVS_AGENTS). */
+.ag{--o:#F96900;--o2:#FF9633;--g:#5FE3B8;--r:#FF4D2E;--ez:cubic-bezier(.2,0,0,1);position:relative;isolation:isolate;overflow:hidden;width:100%;box-sizing:border-box;padding:18px;border-radius:24px;background:#161616;color:#F2F0EA;font-family:"Product Sans","PS-fallback",system-ui,sans-serif}
+.ag *,.ag *::before,.ag *::after{box-sizing:border-box}
+.ag::before{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;top:-45%;height:80%;background:radial-gradient(50% 50% at 50% 50%,rgba(249,105,0,.16),transparent 70%);pointer-events:none}
+.ag-nar{padding:10px}
+
+/* step tabs */
+.ag-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.ag-tab{position:relative;overflow:hidden;min-height:46px;margin:0;padding:8px 10px 9px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.03);color:#C4C4C4;font-family:inherit;font-size:14px;font-weight:500;line-height:1.15;text-align:left;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,box-shadow .45s var(--ez)}
+.ag-tab b{display:block;margin-bottom:3px;font:400 11px/1 ui-monospace,Menlo,monospace;opacity:.55}
+.ag-tab:hover{border-color:rgba(255,150,51,.5);color:#F2F0EA}
+.ag-tab:focus-visible{outline:2px solid var(--o2);outline-offset:2px}
+.ag-tab.on{background:var(--o);border-color:var(--o);color:#161616;font-weight:700;box-shadow:0 0 0 4px rgba(249,105,0,.14),0 8px 32px rgba(249,105,0,.5)}
+.ag-tab.on b{opacity:.7}
+.ag-tab::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:rgba(22,22,22,.4);transform:scaleX(0);transform-origin:left}
+.ag-tab.on::after{animation:ag-prog var(--ag-d,3500ms) linear forwards;animation-play-state:paused}
+.ag-run .ag-tab.on::after{animation-play-state:running}
+.ag-nar .ag-tabs{gap:4px;margin-bottom:10px}
+.ag-nar .ag-tab{min-height:44px;padding:7px 1px 8px;font-size:11px;text-align:center;letter-spacing:-.01em}
+
+/* terminal chrome */
+.ag-term{overflow:hidden;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:#0D0D0D;box-shadow:0 30px 80px -30px rgba(249,105,0,.3)}
+.ag-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;color:#8C8C8C}
+.ag-bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#2A2A2A}
+.ag-bar span{min-width:0;margin-left:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ag-n{display:inline-block;margin-left:auto;padding-left:8px;font:700 12px ui-monospace,Menlo,monospace;color:var(--o2);white-space:nowrap}
+.ag-pop{animation:ag-pop .6s var(--ez)}
+.ag-stage{position:relative;margin:8px;aspect-ratio:16/9}
+.ag-nar .ag-stage{margin:6px;aspect-ratio:3/4}
+.ag-foot{display:flex;align-items:baseline;gap:10px;padding:11px 14px 13px;border-top:1px solid rgba(255,255,255,.06);font-size:15px;line-height:1.35}
+.ag-foot b{flex:none;font:700 12px ui-monospace,Menlo,monospace;color:var(--o2)}
+.ag-nar .ag-foot{padding:9px 10px 10px;font-size:13px}
+.ag-nar .ag-foot span{min-height:2.7em}
+.ag-cap{margin:10px 4px 0;font-size:13px;line-height:1.35;color:#B5B2AB}
+
+/* panes */
+.ag-p{position:absolute;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#1B1B1B;transition:left .7s var(--ez),top .7s var(--ez),width .7s var(--ez),height .7s var(--ez),opacity .45s ease,border-color .3s,background-color .3s}
+.ag-still .ag-p{transition:none}
+.ag-off{opacity:0;pointer-events:none}
+.ag-h{flex:none;padding:5px 9px;overflow:hidden;background:rgba(255,255,255,.04);font-size:11px;line-height:1.3;color:#F2F0EA;white-space:nowrap;text-overflow:ellipsis}
+.ag-h::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--g);vertical-align:1px}
+.ag-hn+.ag-hd::before{content:" · "}
+.ag-l1.ag-nw .ag-hd,.ag-l2.ag-nw .ag-hn{display:none}
+.ag-l2.ag-nw .ag-hd::before{content:none}
+.ag-ho .ag-ls{display:none}
+.ag-main .ag-h::before{background:var(--o)}
+.ag-chk .ag-h::before{background:var(--r)}
+.ag-ls{flex:1;min-height:0;-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:4px 9px 6px;font:11.5px/1.45 ui-monospace,Menlo,monospace;color:#C4C4C4}
+.ag-ln{flex:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.ag-run .ag-ln{animation:ag-in .3s ease-out}
+.ag-nw .ag-h{padding:4px 7px}
+.ag-nw .ag-ls{padding:3px 7px 5px;font-size:11px}
+.ag-nw .ag-ln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-big .ag-h{padding:8px 14px;font-size:12px}
+.ag-big .ag-ls{padding:10px 16px 16px;font-size:16px;line-height:1.5}
+.ag-v{font-weight:600;color:#F2F0EA}
+.ag-dim{color:#8C8C8C}
+.ag-em{color:#9A9A9A}.ag-em .ag-v{color:var(--o2)}
+.ag-prompt{color:#F2F0EA}.ag-prompt .ag-v{color:var(--o)}
+.ag-ok .ag-v{color:var(--g)}
+.ag-x{color:#FF8A70}.ag-x .ag-v{color:var(--r)}
+.ag-hi{margin-top:6px;padding:5px 9px;border-radius:8px;background:rgba(95,227,184,.13);color:var(--g);font-weight:700;white-space:normal}
+.ag-main .ag-ln:last-child::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:3px;vertical-align:-.2em;background:var(--o)}
+.ag-run .ag-main .ag-ln:last-child::after{animation:ag-blink 1s steps(1) infinite}
+
+/* sub-subagents too small to read become pulsing tiles */
+.ag-dot{border-color:rgba(249,105,0,.4);border-radius:6px;background:#2A1A0E}
+.ag-dot .ag-h,.ag-dot .ag-ls{display:none}
+.ag-run .ag-dot{animation:ag-pulse 1.6s ease-in-out infinite}
+
+/* the checker breaks the work */
+.ag-chk.ag-hit{border-color:var(--r);background:#231511}
+.ag-run .ag-chk.ag-hit{animation:ag-flash 1.2s ease-out}
+.ag-stamp{position:absolute;right:12px;top:34px;padding:6px 10px;border:2px solid var(--r);border-radius:8px;background:rgba(22,22,22,.88);color:var(--r);font:800 12px/1.1 "Product Sans","PS-fallback",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:rotate(-8deg) scale(1.7);pointer-events:none}
+.ag-nar .ag-stamp{top:3px;right:6px;padding:3px 7px;font-size:11px;transform:rotate(-4deg) scale(1.7)}
+.ag-nar .ag-stamped .ag-hd{visibility:hidden}
+.ag-stamped .ag-stamp{opacity:1;transform:rotate(-8deg) scale(1);transition:transform .4s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.ag-nar .ag-stamped .ag-stamp{transform:rotate(-4deg) scale(1)}
+
+@keyframes ag-prog{to{transform:scaleX(1)}}
+@keyframes ag-pop{from{transform:scale(1.4);color:#fff}}
+@keyframes ag-in{from{opacity:0;transform:translateY(4px)}}
+@keyframes ag-blink{50%{opacity:0}}
+@keyframes ag-pulse{50%{border-color:var(--o2);background:#5A2A08}}
+@keyframes ag-flash{0%,40%,80%{box-shadow:0 0 0 2px var(--r),0 0 44px rgba(255,77,46,.6)}20%,60%{box-shadow:0 0 0 2px var(--o2),0 0 22px rgba(249,105,0,.35)}100%{box-shadow:0 0 0 1px rgba(255,77,46,.4)}}
+@media (prefers-reduced-motion:reduce){.ag *,.ag *::before,.ag *::after{transition:none!important;animation:none!important}}

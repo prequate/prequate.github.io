@@ -1,0 +1,84 @@
+/* Bharat's chip (js/chip.js): the chip itself is dark ceramic with orange leads, so it reads on light and dark. */
+.lat{display:none!important}
+.chipw{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;color:var(--fg,#161616);pointer-events:none}
+.chipw .chip{display:block;width:100%;height:auto;overflow:visible}
+.chipl{margin:4px 0 0;font:500 clamp(14px,1.05vw,16.5px)/1.3 "Product Sans","PS-fallback",system-ui,sans-serif;text-align:center;max-width:30ch;color:var(--fg,#161616);text-wrap:balance}
+.chipl em{font-family:"Awesome Serif",Georgia,serif;font-style:italic;font-weight:700;color:#F96900}
+.chipc{margin:0;min-height:1.3em;font-size:13.5px;color:var(--fg2,#5A5A5A);text-align:center;font-variant-numeric:tabular-nums}
+.chipc b{color:#F96900;font-weight:700;font-size:1.15em;margin-right:1px}
+
+.chip .ch-pk{stroke:rgba(255,255,255,.07);stroke-width:1.5}
+.chip .ch-one{fill:#3A3A3A}
+.chip .ch-silk{fill:rgba(255,255,255,.34);font:600 9px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:2.5px}
+.chip .ch-die{fill:#121212;stroke:rgba(255,150,51,.32);stroke-width:1}
+.chip .ch-c0{fill:#2B2B2B}.chip .ch-c1{fill:#383838}
+.chip .ch-c0,.chip .ch-c1,.chip .ch-c,.chip .ch-hot,.chip .ch-nw{stroke:rgba(255,150,51,.3);stroke-width:.7}
+.chip .ch-hot{fill:#4A2A12}
+.chip .ch-tr{fill:none;stroke:rgba(255,166,90,.34);stroke-width:1.3;stroke-linejoin:round}
+.chip .ch-pl{fill:none;stroke:#FFD2A6;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.05 .95;stroke-dashoffset:1;animation:chRun 3s linear infinite;animation-play-state:paused}
+.chipw.on .ch-pl{animation-play-state:running}
+.chip .ch-mt{stroke:rgba(249,105,0,.75);stroke-width:1.4;stroke-dasharray:3 3}
+.chip .ch-mp{stroke:#FFF1E2;animation-duration:1.6s}
+.chip .ch-core{stroke:rgba(255,220,180,.5);stroke-width:1}
+.chip .ch-cg{stroke:rgba(255,255,255,.22);stroke-width:1;fill:none}
+.chip .ch-ai{fill:#fff;font:700 24px/1 "Product Sans","PS-fallback",system-ui,sans-serif;text-anchor:middle;letter-spacing:.5px}
+.chip .ch-me{fill:#F96900;stroke:#FFD2A6;stroke-width:1.2}
+.chip .ch-ring{fill:none;stroke:#FF9633;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:chRing 2.2s ease-out infinite;animation-play-state:paused}
+.chipw.on .ch-ring{animation-play-state:running}
+.chip .ch-tag rect{fill:#fff;stroke:#F96900;stroke-width:1.5}
+.chip .ch-tag text{fill:#D35F00;font:700 11.5px/1 "Product Sans","PS-fallback",system-ui,sans-serif;text-anchor:middle;letter-spacing:.6px}
+.chip .ch-nw{fill:#303030;animation:chFlash 1s cubic-bezier(.2,0,0,1) both}
+.chip .ch-me.ch-nw{animation-name:chFlashMe}
+.chip .ch-sp{fill:#FFF1E2;filter:drop-shadow(0 0 4px #FF9633)}
+.chip .ch-rip{fill:none;stroke:#FF9633;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:chRip 1.4s cubic-bezier(.2,0,0,1) forwards}
+.chipw.ch-cel .chip{animation:chCel 1.4s cubic-bezier(.2,0,0,1)}
+@keyframes chRun{to{stroke-dashoffset:0}}
+@keyframes chRing{from{transform:scale(.6);opacity:1}to{transform:scale(2.4);opacity:0}}
+@keyframes chFlash{0%{fill:#FFF1E2;opacity:0}35%{fill:#FF9633;opacity:1}100%{fill:#303030}}
+@keyframes chFlashMe{0%{fill:#FFF1E2;opacity:0}35%{fill:#FFD2A6;opacity:1}100%{fill:#F96900}}
+@keyframes chRip{from{transform:scale(1);opacity:1}to{transform:scale(14);opacity:0}}
+@keyframes chCel{0%{transform:scale(1)}30%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+/* cover: in the gap between the headline and the join card on desktop; under the CTA on phones */
+.cover .chipw{position:relative;z-index:1;width:min(74vw,300px);margin:clamp(18px,3vh,30px) auto 0}
+@media (min-width:981px){
+  .cover .cgrid{--chg:clamp(260px,24vw,380px)}
+  .cover .ctext{position:static}
+  .cover .chipw{position:absolute;margin:0;top:50%;left:calc((100% - var(--chg)) / 1.62 + var(--chg) / 2);width:min(calc(var(--chg) - 28px),46vh);transform:translate(-50%,-50%)}
+}
+
+/* pledge section: the chip takes the wall's place */
+.pgchip{width:100%;max-width:520px;margin:0 auto;padding-top:clamp(4px,2vh,20px)}
+.pgchip .chipl{font-size:clamp(15px,1.2vw,18px)}
+
+@media (prefers-reduced-motion:reduce){.chip .ch-pl,.chip .ch-ring,.chip .ch-nw,.chip .ch-rip,.chipw.ch-cel .chip{animation:none!important}}
+
+/* names stay off the chip until asked for: a hover tooltip on a transistor, and the list in a dialog on click/tap */
+.chipw{position:relative}
+.chipw .chip{pointer-events:auto;cursor:pointer;border-radius:22px}
+.chipw .chip:focus-visible{outline:2.5px solid #F96900;outline-offset:6px}
+.chip .ch-hv{fill:none;stroke:#FFF1E2;stroke-width:1.6;pointer-events:none}
+.chiptip{position:absolute;z-index:3;margin:0;padding:6px 10px;border-radius:8px;background:#161616;color:#F7F3EE;font:600 13.5px/1.2 "Product Sans","PS-fallback",system-ui,sans-serif;white-space:nowrap;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));box-shadow:0 6px 20px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,150,51,.45)}
+.chiptip[hidden]{display:none}
+.chipd{width:min(440px,calc(100vw - 32px));padding:0;border:0;border-radius:18px;background:#161616;color:#F7F3EE;font-family:"Product Sans","PS-fallback",system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,150,51,.3)}
+.chipd::backdrop{background:rgba(0,0,0,.55)}
+.chipd-in{display:flex;flex-direction:column;max-height:min(78vh,640px);padding:16px 16px 0}
+.chipd-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chipd h3{margin:0;font:700 21px/1.2 "Awesome Serif",Georgia,serif;font-style:italic;color:#FF9633}
+.chipd-x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:inherit;font-size:24px;line-height:1;cursor:pointer}
+.chipd-x:focus-visible,.chipd .hide:focus-visible{outline:2px solid #FF9633;outline-offset:2px}
+.chipd-n{margin:2px 0 12px;min-height:1em;font-size:13.5px;color:rgba(247,243,238,.65)}
+.chipd ol{list-style:none;margin:0;padding:0 2px 16px 0;overflow:auto;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.chipd li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06)}
+.chipd li.mine{box-shadow:inset 0 0 0 2px #F96900}
+.chipd li>:not(.hide){grid-column:1}
+.chipd li b{display:block;font:400 22px/1.15 Kalam,cursive;color:#FFB36B;overflow-wrap:anywhere}
+.chipd li small{display:block;margin-top:2px;font-size:13px;color:rgba(247,243,238,.7)}
+.chipd li p{margin:4px 0 0;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.chipd li.chipd-0{display:block;padding:22px;border:1.5px dashed rgba(255,255,255,.2);background:none;text-align:center;color:rgba(247,243,238,.7)}
+.chipd .hide{grid-column:2;grid-row:1/span 3;align-self:start;height:30px;padding:0 10px;border:0;border-radius:8px;background:#26211C;color:rgba(247,243,238,.8);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1;box-shadow:inset 0 0 0 1.5px rgba(247,243,238,.25);cursor:pointer}
+.chipd .hide.arm{background:#E5532E;color:#fff;box-shadow:none}
+@media (max-width:560px){.chipd{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0}.chipd-in{max-height:72vh}}
+/* the pledge section lost its third column (the old always-on wall): form + chip */
+@media (min-width:1181px){[data-id="pledge"] .fbgrid{grid-template-columns:minmax(330px,.9fr) minmax(0,1.25fr)}}
+.chipl .chiph{display:block;margin-top:2px;font:500 12.5px/1.3 "Product Sans","PS-fallback",system-ui,sans-serif;color:var(--fg2,#5A5A5A)}

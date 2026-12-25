@@ -1,0 +1,5 @@
+/* The take-home PDF button on the closing screen (js/plan-pdf.js): the one light, filled button in the row. */
+.fin-acts .pp-btn{border:0;font:inherit;font-weight:600;cursor:pointer;background:#F2F0EA;color:#161616;box-shadow:0 14px 40px -14px rgba(242,240,234,.45)}
+.fin-acts .pp-btn:hover{background:#FFFFFF}
+.fin-acts .pp-btn[hidden]{display:none}
+.fin-acts .pp-btn[aria-busy="true"]{opacity:.75;cursor:progress}

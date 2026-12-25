@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Start here: the Prequate AI Asset Pack</title>
+<style>
+  :root {
+    --ink: #1d1b18; --soft: #5b564e; --line: #d9d2c5; --paper: #fbf8f2;
+    --accent: #F96900;
+    --tint: #f3ece0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Kannada", sans-serif;
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-bottom: 3px solid var(--ink); padding-bottom: 12px; }
+  h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--soft); max-width: 46ch; }
+  .routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+  .route { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 14px; }
+  .route .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 18px; }
+  .route h2 { font-size: 21px; line-height: 1.2; margin: 10px 0 2px; }
+  .route .time { color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+  .route .for { color: var(--soft); margin: 0 0 8px; font-size: 15px; }
+  ol { margin: 0; padding-left: 1.2em; }
+  li { margin: 0 0 6px; }
+  b { font-weight: 700; }
+  code { font: 600 0.92em ui-monospace, Menlo, Consolas, monospace; background: var(--tint); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .note { font-size: 14px; color: var(--soft); margin: 10px 0 0; }
+  .flag { background: #fff3c4; padding: 0 3px; }
+  .strip { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; margin-top: 18px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: var(--tint); }
+  .box h3 { margin: 0 0 6px; font-size: 18px; }
+  .box p { margin: 0 0 6px; }
+  .side { display: grid; gap: 18px; align-content: start; }
+  .tools { list-style: none; margin: 8px 0 0; padding: 0; font-size: 15px; }
+  .tools li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; margin: 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  .tools code { background: none; padding: 0; color: var(--soft); font-weight: 400; font-size: 13px; white-space: nowrap; }
+  .never { border-color: var(--accent); background: #fff; }
+  .never h3 { color: var(--accent); }
+  footer { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
+  footer strong { color: var(--ink); }
+  .print { margin-top: 16px; }
+  .print { color: var(--soft); font-size: 15px; }
+  @media (max-width: 880px) {
+    .routes, .strip { grid-template-columns: 1fr; }
+  }
+  @page { size: A4 landscape; margin: 9mm; }
+  @media print {
+    body { background: #fff; font-size: 9.5pt; line-height: 1.3; }
+    header { padding-bottom: 2mm; border-bottom-width: 2px; }
+    header p { font-size: 9.5pt; }
+    .route { padding: 2.5mm 4mm; }
+    .route .n { width: 22px; height: 22px; font-size: 12px; }
+    .route h2 { margin: 1.5mm 0 0; }
+    .route .time { margin: 0 0 1mm; }
+    .route .for { font-size: 8.5pt; margin: 0 0 1mm; }
+    li { margin: 0 0 1mm; }
+    .box { padding: 3mm 4mm; }
+    .side { gap: 4mm; }
+    .tools { columns: 2; column-gap: 6mm; font-size: 9pt; margin-top: 1mm; }
+    .tools li { padding: 0.6mm 0; }
+    .tools code { font-size: 8pt; }
+    footer { margin-top: 2.5mm; padding-top: 1.5mm; }
+    main { max-width: none; padding: 0; }
+    .print { display: none; }
+    .route, .box { break-inside: avoid; }
+    .routes { grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 4mm; }
+    .strip { grid-template-columns: 1.6fr 1fr; gap: 4mm; margin-top: 4mm; }
+    h1 { font-size: 18pt; }
+    .route h2 { font-size: 12pt; }
+    .box h3 { font-size: 11pt; margin-bottom: 1mm; }
+    .box p { margin: 0 0 1mm; }
+    .note { margin-top: 1.5mm; font-size: 8.5pt; }
+    .routes, .strip { margin-top: 3mm; }
+    .note, footer { font-size: 9pt; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Start here: the Prequate AI Asset Pack</h1>
+    <p>Ten tools for Indian businesses. Chase a quiet lead, chase payments, find schemes worth checking, one page every Monday. Pick one route.</p>
+  </header>
+
+  <section class="routes" aria-label="Three ways to start">
+    <article class="route">
+      <span class="n" aria-hidden="true">1</span>
+      <h2>No Claude? Start here</h2>
+      <p class="time">2 minutes</p>
+      <p class="for">Free ChatGPT, free Claude, Gemini or Meta AI. Nothing to install.</p>
+      <ol>
+        <li>Open the Library: <code>https://ai.builtatprequate.com/library</code></li>
+        <li>Tap the job you want, for example <b>Chase payments</b>.</li>
+        <li>Tap <b>Open in my AI</b>, or <b>Copy</b> and paste it into your AI app.</li>
+        <li>Answer its questions, one at a time.</li>
+        <li>Check the answer before you use it. Each tool says what to check.</li>
+      </ol>
+      <p class="note">Each tool has a short starter prompt and a longer full prompt. The full one gives the best result.</p>
+    </article>
+
+    <article class="route">
+      <span class="n" aria-hidden="true">2</span>
+      <h2>Using Claude on a phone or computer</h2>
+      <p class="time">5 minutes</p>
+      <p class="for">Install a tool once. Then just say "Use" and its name.</p>
+      <ol>
+        <li>Sign in at <b>claude.ai</b>.</li>
+        <li><b>Settings</b>, then <b>Capabilities</b>: switch on <b>Code execution and file creation</b> (newer screens: <b>Create and edit files</b>).</li>
+        <li><b>Customize</b>, then <b>Skills</b>. Tap <b>+</b>, <b>Create skill</b>, <b>Upload a skill</b>.</li>
+        <li>Choose a zip, for example <code>follow-up-prequate.zip</code>. One zip per tool.</li>
+        <li>New chat. Type: <b>Use follow-up-prequate</b></li>
+      </ol>
+      <p class="note"><span class="flag">[VERIFY menu names with a real upload before 18 December]</span> No Skills menu on your account? Use route 1: the prompts do the same job.</p>
+    </article>
+
+    <article class="route">
+      <span class="n" aria-hidden="true">3</span>
+      <h2>Have a tech person? Claude Code</h2>
+      <p class="time">5 minutes</p>
+      <p class="for">For the team's "AI person".</p>
+      <ol>
+        <li>Unzip <code>prequate-ai-asset-pack-v1.zip</code>.</li>
+        <li>Copy the folders inside <code>skills/</code> into <code>~/.claude/skills/</code>, or <code>.claude/skills/</code> in a project for the whole team.</li>
+        <li>Open Claude Code. Type <b>/maestro-prequate</b> and describe the job.</li>
+      </ol>
+      <p class="note">Skills added in one place do not appear in the others. claude.ai and Claude Code each need their own copy.</p>
+    </article>
+  </section>
+
+  <section class="strip">
+    <div class="box">
+      <h3>Which tool first?</h3>
+      <p>Not sure? Use <b>Which three first</b>. Six questions, then three tools and a 7-day plan with names on it.</p>
+      <ul class="tools" aria-label="The tools">
+        <li><span>Which three first</span><code>start-here-prequate</code></li>
+        <li><span>Chase a quiet lead</span><code>follow-up-prequate</code></li>
+        <li><span>One sheet for every lead</span><code>lead-sheet-prequate</code></li>
+        <li><span>One story, four forms</span><code>content-engine-prequate</code></li>
+        <li><span>Chase payments</span><code>collections-prequate</code></li>
+        <li><span>13 weeks of cash</span><code>prompt and sheet</code></li>
+        <li><span>Find schemes worth checking</span><code>scheme-finder-prequate</code></li>
+        <li><span>Answer staff questions from one page</span><code>staff-answers-prequate</code></li>
+        <li><span>One page every Monday</span><code>monday-note-prequate</code></li>
+        <li><span>Build my own tool</span><code>build-my-tool-prequate</code></li>
+        <li><span>Find the right tool</span><code>maestro-prequate</code></li>
+      </ul>
+    </div>
+    <div class="side">
+      <div class="box">
+        <h3>Give it to your team</h3>
+        <ol>
+          <li>Send your team the Library link.</li>
+          <li>Send one task card from the Library: tap <b>Send to my team</b>.</li>
+          <li>Ask for it by Friday.</li>
+        </ol>
+      </div>
+      <div class="box never">
+        <h3>Never paste</h3>
+        <p>Aadhaar, PAN, bank passwords, OTPs, salary lists or customers' personal details into a public AI tool. First names and firm names are fine. Use a temporary chat where the app has one.</p>
+        <p>Finance, tax and scheme answers are drafts for your CA or banker to check. They are not tax, legal or financial advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Help on WhatsApp: <strong>prequateadvisory.com</strong></span>
+    <span>Prequate Advisory, Bengaluru. Credits and licences: LICENSES.md. Version 1, December 2026.</span>
+    <span>Engineered by <a href="https://www.linkedin.com/in/tanmayaroraaa/" target="_blank" rel="noopener">Tanmay Arora</a></span>
+  </footer>
+
+  <p class="print">To keep a copy: print this page, or choose Save as PDF in the print screen (Ctrl+P on a computer; Share, then Print on a phone).</p>
+</main>
+<p style="margin:32px auto;max-width:720px;font-size:13px;color:#6b6b6b">© 2026 Prequate Advisory (https://www.prequateadvisory.com/), by Tanmay Arora (https://www.linkedin.com/in/tanmayaroraaa/). Prequate™ and Prequate Protocols™ are trademarks of Prequate Advisory. Keep this notice when you use or share this.</p>
+</body>
+</html>

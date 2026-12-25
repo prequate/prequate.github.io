@@ -1,0 +1,5 @@
+/* Drawn choice icons (js/icons.js). 8 Dec: replaces the emoji set. One size everywhere; the line takes the button's colour.
+   svg.ic beats the gate's own .gt-o svg tick rules (hidden until picked, orange, thick, gone in the multi grid). */
+svg.ic,.gt-o svg.ic,.gt-multi .gt-o svg.ic{flex:none;display:inline-block;width:21px;height:21px;margin:0 .4em 0 0;vertical-align:-.28em;overflow:visible;
+  fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:1;transform:none;transition:none}
+.gt-o svg.ic{margin-right:0}

@@ -1,0 +1,119 @@
+/* Scroll layer (js/scroll.js). Prefix sl-. Transform and individual translate/scale/rotate only, so it composes with the
+   transforms other files already own. Custom properties: --sp (gavs.js: -1 entering, 0 on screen, 1 leaving),
+   --sl-e (this file: 0 to 1 as an element arrives), --sl-k (a lit line), --sl-cp (chapter progress), --sl-r (reel). */
+
+/* ---------- progress: a line under the header and a fill on the current chapter ---------- */
+.sl-on .bar .prog{display:none}
+.sl-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--o);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;will-change:transform}
+.sl-on #chap button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--o);transform:scaleX(var(--sl-cp,0));transform-origin:0 50%;pointer-events:none}
+
+/* the section rail, as dashes on wide screens (gavs.js fills it and marks the current one) */
+@media (min-width:1100px){
+  .sl-on .rail{display:flex;right:10px;gap:0;transform:translateY(-50%);z-index:30}
+  .sl-on .rail button{width:30px;height:13px;justify-items:end;padding:0;background:none;border:0;cursor:pointer}
+  .sl-on .rail button i{width:10px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--chrome-fg) 26%,transparent);transform:none;transition:width .25s var(--ease),background .2s}
+  .sl-on .rail button:hover i{width:16px;background:var(--chrome-fg)}
+  .sl-on .rail button.on i{width:22px;background:var(--o);transform:none}
+  .sl-on .rail button span{right:36px;background:var(--chrome-fg);color:var(--chrome);font-family:var(--sans);font-size:12px;border-radius:8px}
+  .sl-on .rail button:focus-visible span{opacity:1;transform:none}
+}
+
+/* ---------- the cover: moving grid, live strip, feed, scroll cue ---------- */
+.sl-grid{position:absolute;inset:-12% 0;z-index:0;pointer-events:none;overflow:hidden;--gl:color-mix(in srgb,var(--fg) 7%,transparent);
+  background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:56px 56px;background-position:center;
+  -webkit-mask-image:radial-gradient(72% 58% at 50% 46%,#000 18%,transparent 78%);mask-image:radial-gradient(72% 58% at 50% 46%,#000 18%,transparent 78%)}
+.sl-grid i{position:absolute;left:0;right:0;top:0;height:10%;background:linear-gradient(180deg,transparent,rgba(249,105,0,.035) 85%,rgba(249,105,0,.16));animation:slscan 7s linear infinite;will-change:transform}
+.cover:not(.sl-vis) .sl-grid i{animation-play-state:paused}
+@keyframes slscan{from{transform:translateY(-100%)}to{transform:translateY(1000%)}}
+
+.sl-live{position:relative;z-index:2;margin-top:clamp(20px,3.2vh,30px);max-width:620px}
+.sl-pills{display:flex;flex-wrap:wrap;gap:8px}
+.sl-pill{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:6px 14px 6px 12px;border-radius:999px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.2;color:var(--fg2)}
+.sl-pill[hidden]{display:none}
+.sl-pill>i{flex:none;width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--fg) 32%,transparent)}
+.sl-pill.is-live>i{background:#1FA75A;animation:sllive 2s ease-out infinite}
+.sl-pv{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums}
+.sl-pill small{color:var(--fg3);font-size:12px}
+.sl-bump{animation:slbump .7s var(--spring)}
+@keyframes slbump{0%{box-shadow:inset 0 0 0 1px var(--line),0 0 0 0 rgba(249,105,0,.45)}40%{scale:1.05;box-shadow:inset 0 0 0 1.5px var(--o),0 0 0 6px rgba(249,105,0,0)}100%{scale:1}}
+@keyframes sllive{0%{box-shadow:0 0 0 0 rgba(31,167,90,.5)}80%,100%{box-shadow:0 0 0 7px rgba(31,167,90,0)}}
+
+.sl-feed{display:flex;align-items:baseline;gap:10px;margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--fg2)}
+.sl-fl{flex:none;font-weight:500;color:var(--ot,var(--o3))}
+.sl-fl::after{content:"";display:inline-block;width:14px;height:1px;margin-left:10px;vertical-align:middle;background:currentColor;opacity:.5}
+.sl-fw{flex:1;min-width:0;overflow:hidden}
+.sl-ft{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg);transition:transform .26s var(--ease),opacity .26s var(--ease)}
+.sl-ft.sl-out{transform:translateY(-70%);opacity:0}
+.sl-ft.sl-in{transform:translateY(70%);opacity:0;transition:none}
+
+.sl-cue{position:fixed;z-index:37;left:clamp(16px,2.2vw,32px);bottom:30px;display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--chrome-fg2);pointer-events:none;transition:opacity .4s var(--ease),translate .4s var(--ease)}
+.sl-cue i{position:relative;width:2px;height:40px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--chrome-fg) 16%,transparent)}
+.sl-cue i::after{content:"";position:absolute;left:0;top:0;width:100%;height:40%;background:var(--o);animation:slcue 1.7s var(--ease) infinite}
+@keyframes slcue{from{transform:translateY(-100%)}to{transform:translateY(260%)}}
+.sl-cue.gone,.intro-on .sl-cue,body:has(#files:not([hidden])) .sl-cue{opacity:0;translate:0 10px}
+@media (max-width:1099px){.sl-cue{left:auto;right:8px;bottom:98px;flex-direction:column;gap:8px;font-size:11px}.sl-cue span{writing-mode:vertical-rl}}
+
+@media (max-width:760px){
+  .sl-live{margin-top:18px}
+  .sl-pills{gap:6px}
+  .sl-pill{min-height:32px;padding:5px 12px 5px 10px;font-size:12.5px}
+  .sl-pill small{display:none}
+  .sl-feed{flex-direction:column;gap:2px;margin-top:10px;font-size:13.5px}
+  .sl-fl{font-size:12.5px}
+  .sl-ft{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.8em}
+}
+
+/* hero depth: the words lift, the chip sinks back, the join card leaves first (Varsity: the town falls behind) */
+@media (prefers-reduced-motion:no-preference){
+  .sl-on .cover .sl-grid{translate:0 calc(var(--sp,0) * 140px)}
+}
+/* wide screens only: on a phone the chip and the strip are stacked in the flow, and opposite drifts would overlap them */
+@media (min-width:1100px) and (prefers-reduced-motion:no-preference){
+  /* not .ctext itself: a translate there would become the chip's containing block */
+  .sl-on .cover .ctext>:not(.chipw){translate:0 calc(var(--sp,0) * -60px)}
+  .sl-on .cover .chipw{translate:0 calc(var(--sp,0) * 90px);scale:calc(1 - var(--sp,0) * .08)}
+  .sl-on .cover .rcpt.join{translate:0 calc(var(--sp,0) * -120px)}
+}
+
+/* ---------- scrubbed entrances ---------- */
+/* kicker labels wipe open as they arrive */
+.sl-wipe{clip-path:inset(-.3em calc((1 - var(--sl-e,1)) * 100%) -.3em -.3em)}
+/* cards rise and slide in from alternating sides, tied to their own position; always fully visible */
+.sl-card{--sl-dx:56px;translate:calc((1 - var(--sl-e,1)) * var(--sl-side,0) * var(--sl-dx)) calc((1 - var(--sl-e,1)) * 64px);rotate:calc((1 - var(--sl-e,1)) * var(--sl-side,0) * 2deg);scale:calc(.93 + var(--sl-e,1) * .07)}
+@media (max-width:760px){.sl-card{--sl-dx:14px}}
+
+/* phones: each screen tips up into place as it arrives (desktop already has v3.css's focus pull), and visuals drift slower than text */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .sl-on .sc:not(.fin):not(.cover):not(.sl-pin)>.in{transform-origin:50% 0;translate:0 calc(min(var(--sp,0),0) * -56px);scale:calc(1 + min(var(--sp,0),0) * .05)}
+  .sl-on .sc .orb{translate:0 calc(var(--sp,0) * -90px)}
+  .sl-on .fn .rbg .bignum{translate:0 calc(var(--sp,0) * 28vh)}
+  .sl-on .school .artw{translate:0 calc(var(--sp,0) * -36px)}
+}
+
+/* ---------- the honest deal: each line lights as you read, then the "But" lands ---------- */
+.sl-deal #lambno li{isolation:isolate;opacity:calc(.42 + var(--sl-k,1) * .58)}
+.sl-deal #lambno li::after{content:"";position:absolute;z-index:-1;left:.7em;right:-.3em;top:.04em;bottom:.04em;border-radius:.25em;background:rgba(249,105,0,.13);transform:scaleX(var(--sl-k,1));transform-origin:0 50%}
+.sl-deal .yes .but{scale:calc(.7 + var(--sl-k,1) * .3);transform-origin:0 80%}
+@supports (overflow:clip){
+  #deck>.sc.sl-pin{overflow:clip;min-height:calc(100vh + 90vh);justify-content:flex-start;scroll-snap-align:none}
+  #deck>.sc.sl-pin>.in{position:sticky;top:calc(var(--barh,60px) + 58px)}
+  @media (max-width:760px){#deck>.sc.sl-pin{min-height:calc(100svh + 80vh)}}
+}
+
+/* ---------- reels: every tool in the pack, two rows drifting apart with the scroll ---------- */
+.sl-reels{margin-top:clamp(30px,5vh,56px);max-width:100%;overflow:hidden}
+.sl-rl{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--fg2)}
+.sl-mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.sl-mq+.sl-mq{margin-top:8px}
+.sl-mt{display:flex;gap:8px;width:max-content;translate:calc((var(--sl-r,.5) - .5) * -180px) 0;animation:slreel 90s linear infinite paused}
+.sl-mq.back .sl-mt{translate:calc((var(--sl-r,.5) - .5) * 180px) 0;animation-direction:reverse;animation-duration:110s}
+.sl-reels.sl-play .sl-mt{animation-play-state:running}
+.sl-mt span{padding:8px 14px;border-radius:999px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--fg2);white-space:nowrap}
+@keyframes slreel{to{transform:translateX(-50%)}}
+
+/* ---------- reduced motion: nothing moves; numbers still update ---------- */
+@media (prefers-reduced-motion:reduce){
+  .sl-grid i,.sl-cue i::after,.sl-pill.is-live>i,.sl-mt{animation:none}
+  .sl-ft{transition:none}
+  .sl-cue{transition:opacity .3s}
+}

@@ -1,0 +1,19 @@
+/* "What you'll do and get" on the opening screen (11 Dec, owner). Shared byte for byte by the AI and funding masterclasses.
+   Four items, each an icon, a 2-4 word name and one short line, so a visitor knows the whole session before they press Enter.
+   Markup: <div class="yg"><p class="yg-h">…</p><ul><li><svg …/><b>…</b><small>…</small></li> ×4</ul></div> */
+.yg{--yg-fg:#FFFCF8;--yg-dim:rgba(255,252,248,.74);--yg-bg:rgba(8,8,8,.66);--yg-line:rgba(255,255,255,.14);--yg-o:#FF9633;
+  width:min(100%,720px);margin:0;padding:12px 14px 14px;border-radius:18px;background:var(--yg-bg);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--yg-line);
+  color:var(--yg-fg);text-align:left;animation:yg-up .8s 1.1s cubic-bezier(.2,.9,.2,1) both}
+.yg-h{margin:0 0 10px;font-size:13px;font-weight:600;line-height:1.3;color:var(--yg-fg);text-align:center}
+.yg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.yg li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:8px;align-items:start;min-width:0}
+.yg svg{grid-row:span 2;width:22px;height:22px;color:var(--yg-o);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.yg b{font-size:13px;font-weight:700;line-height:1.25;color:var(--yg-fg);overflow-wrap:break-word}
+.yg small{font-size:12px;line-height:1.3;color:var(--yg-dim);overflow-wrap:break-word}
+@media (min-width:640px){.yg ul{grid-template-columns:repeat(4,minmax(0,1fr))}.yg{padding:14px 18px 16px}}
+@media (min-width:1700px) and (min-height:900px){.yg{width:min(100%,960px)}.yg-h,.yg b{font-size:16px}.yg small{font-size:14.5px}.yg svg{width:26px;height:26px}.yg li{grid-template-columns:26px minmax(0,1fr)}}
+/* short screens (landscape phones): keep the names, drop the extra lines */
+@media (max-height:560px){.yg small{display:none}.yg{padding:8px 12px 10px}.yg-h{margin-bottom:6px}.yg ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@keyframes yg-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.yg{animation:none}}

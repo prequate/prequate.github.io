@@ -1,0 +1,15 @@
+No,Question,Approved answer (max 3 lines),Contact role,Approved by,Approved on
+1,How do I apply for leave?,,,,
+2,Which days are holidays this year?,,,,
+3,When is salary paid?,,,,
+4,Can I get an advance?,,,,
+5,How do I claim travel or fuel?,,,,
+6,What are the working hours?,,,,
+7,"Something has broken (machine, computer, vehicle). Who do I call?",,,,
+8,What do I bring on my first day?,,,,
+9,What should I wear?,,,,
+10,I am unwell today. Who do I tell?,,,,
+
+
+Gaps list (the office manager adds a row each time the assistant says "I do not know. Ask the office.")
+Date,Question asked,Who asked (role only),Answered by the office (Y/N)
